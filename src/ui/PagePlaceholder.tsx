@@ -9,7 +9,6 @@ interface PagePlaceholderProps {
   description?: string;
 }
 
-/** Shared "coming soon" scaffold for pages not built yet. */
 const PagePlaceholder = ({ label, title, description }: PagePlaceholderProps) => (
   <section className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 md:px-12">
     <SectionHeading label={label} title={title} />

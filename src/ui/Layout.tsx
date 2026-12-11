@@ -7,7 +7,6 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-/** App shell: fixed backdrop + sidebar, with page content offset for the sidebar. */
 const Layout = ({ children }: LayoutProps) => (
   <div className="viewfinder relative min-h-screen w-full overflow-x-hidden text-white">
     <Background />

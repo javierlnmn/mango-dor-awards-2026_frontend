@@ -2,18 +2,17 @@ import { motion } from 'motion/react';
 
 import { palette, withAlpha } from '@/lib/theme';
 
-// Deterministic pseudo-random field (no Math.random so SSR/HMR stay stable)
-const PARTICLES = Array.from({ length: 26 }, (_, i) => {
-  const seed = (i * 9301 + 49297) % 233280;
-  const r = seed / 233280;
-  const r2 = ((i * 4231 + 13) % 997) / 997;
+const PARTICLES = Array.from({ length: 26 }, (_, particleIndex) => {
+  const horizontalFraction =
+    ((particleIndex * 9301 + 49297) % 233280) / 233280;
+  const verticalFraction = ((particleIndex * 4231 + 13) % 997) / 997;
   return {
-    left: `${(r * 100).toFixed(2)}%`,
-    top: `${(r2 * 100).toFixed(2)}%`,
-    size: 1 + (i % 3),
-    duration: 6 + (i % 5) * 1.5,
-    delay: -(i % 7) * 1.3,
-    cyan: i % 3 === 0,
+    left: `${(horizontalFraction * 100).toFixed(2)}%`,
+    top: `${(verticalFraction * 100).toFixed(2)}%`,
+    size: 1 + (particleIndex % 3),
+    duration: 6 + (particleIndex % 5) * 1.5,
+    delay: -(particleIndex % 7) * 1.3,
+    isCyan: particleIndex % 3 === 0,
   };
 });
 
@@ -23,26 +22,26 @@ const Particles = () => {
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-[5] overflow-hidden"
     >
-      {PARTICLES.map((p, i) => (
+      {PARTICLES.map((particle, particleIndex) => (
         <motion.span
-          key={i}
+          key={particleIndex}
           className="absolute rounded-full"
           style={{
-            left: p.left,
-            top: p.top,
-            width: p.size,
-            height: p.size,
-            background: p.cyan
+            left: particle.left,
+            top: particle.top,
+            width: particle.size,
+            height: particle.size,
+            background: particle.isCyan
               ? withAlpha(palette.cyan, 0.9)
               : withAlpha(palette.fuchsia, 0.85),
-            boxShadow: p.cyan
+            boxShadow: particle.isCyan
               ? `0 0 6px ${withAlpha(palette.cyan, 0.8)}`
               : `0 0 6px ${withAlpha(palette.fuchsia, 0.8)}`,
           }}
           animate={{ y: [0, -22, 0], opacity: [0.15, 0.8, 0.15] }}
           transition={{
-            duration: p.duration,
-            delay: p.delay,
+            duration: particle.duration,
+            delay: particle.delay,
             repeat: Infinity,
             ease: 'easeInOut',
           }}

@@ -1,5 +1,4 @@
 interface SectionHeadingProps {
-  /** Small mono eyebrow above the title. */
   label: string;
   title: string;
 }

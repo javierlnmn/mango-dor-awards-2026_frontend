@@ -3,8 +3,7 @@ export interface NavItem {
   label: string;
 }
 
-/** Sidebar navigation — one entry per site page. */
-export const NAV: NavItem[] = [
+export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Inicio' },
   { href: '/candidates', label: 'Candidatos' },
   { href: '/categories', label: 'Categorías' },

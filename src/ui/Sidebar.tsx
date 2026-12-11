@@ -4,16 +4,15 @@ import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
 import { Link, useLocation } from 'react-router-dom';
 
 import logo from '@/assets/logo.png';
-import { NAV } from '@/config/navigation';
+import { NAV_ITEMS } from '@/config/navigation';
 
 interface NavContentProps {
-  active: string;
+  activePath: string;
   onNavigate: () => void;
 }
 
-const NavContent = ({ active, onNavigate }: NavContentProps) => (
+const NavContent = ({ activePath, onNavigate }: NavContentProps) => (
   <div className="flex h-full flex-col p-6">
-    {/* Emblem */}
     <Link to="/" onClick={onNavigate} className="group flex items-center gap-3">
       <img
         src={logo}
@@ -30,14 +29,13 @@ const NavContent = ({ active, onNavigate }: NavContentProps) => (
       </span>
     </Link>
 
-    {/* Nav */}
     <nav className="mt-12 flex-1">
       <p className="font-mono-retro mb-4 text-[10px] uppercase tracking-[0.3em] text-white/30">
         Navegación
       </p>
       <ul className="space-y-1">
-        {NAV.map((item) => {
-          const isActive = active === item.href;
+        {NAV_ITEMS.map((item) => {
+          const isActive = activePath === item.href;
           return (
             <li key={item.href}>
               <Link
@@ -64,7 +62,6 @@ const NavContent = ({ active, onNavigate }: NavContentProps) => (
       </ul>
     </nav>
 
-    {/* CTA + status */}
     <div className="mt-6">
       <Link
         to="/access"
@@ -86,50 +83,45 @@ const NavContent = ({ active, onNavigate }: NavContentProps) => (
   </div>
 );
 
-/* Thin right edge that fades out top and bottom — no top/bottom/left "walls" */
 const RightEdge = () => (
   <span className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-cyan-400/35 to-transparent" />
 );
 
 const Sidebar = () => {
-  const [open, setOpen] = useState(false);
-  const { pathname: active } = useLocation();
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { pathname: activePath } = useLocation();
 
-  // Lock body scroll while the mobile drawer is open
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [open]);
+  }, [isDrawerOpen]);
 
   return (
     <>
-      {/* Mobile trigger */}
       <button
         type="button"
         aria-label="Abrir navegación"
-        onClick={() => setOpen(true)}
+        onClick={() => setIsDrawerOpen(true)}
         className="glass fixed left-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-lg text-cyan-200 md:hidden"
       >
         <FiMenu className="text-xl" />
       </button>
 
-      {/* Desktop sidebar */}
       <aside className="glass fixed left-0 top-0 z-40 hidden h-screen w-64 border-0 md:block">
         <RightEdge />
-        <NavContent active={active} onNavigate={() => {}} />
+        <NavContent activePath={activePath} onNavigate={() => {}} />
       </aside>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
-        {open && (
+        {isDrawerOpen && (
           <>
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setOpen(false)}
+              onClick={() => setIsDrawerOpen(false)}
               className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm md:hidden"
             />
             <motion.aside
@@ -143,12 +135,15 @@ const Sidebar = () => {
               <button
                 type="button"
                 aria-label="Cerrar navegación"
-                onClick={() => setOpen(false)}
+                onClick={() => setIsDrawerOpen(false)}
                 className="absolute right-4 top-5 z-10 text-white/60 hover:text-white"
               >
                 <FiX className="text-xl" />
               </button>
-              <NavContent active={active} onNavigate={() => setOpen(false)} />
+              <NavContent
+                activePath={activePath}
+                onNavigate={() => setIsDrawerOpen(false)}
+              />
             </motion.aside>
           </>
         )}

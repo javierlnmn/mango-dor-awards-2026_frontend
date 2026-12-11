@@ -22,7 +22,6 @@ body {
   --font-mono-retro: 'Space Mono', monospace;
   --font-digital: 'Press Start 2P', system-ui, sans-serif;
 
-  /* Signature palette: violet/fuchsia base + electric cyan accent */
   --color-ink: #05020c;
   --color-ink-soft: #0b0518;
   --color-neon-cyan: #22d3ee;
@@ -43,10 +42,6 @@ body {
   --animate-pulse-orb: pulse-orb 11s ease-in-out infinite;
   --animate-signal: signal 1.6s ease-in-out infinite;
 }
-
-/* ------------------------------------------------------------------ */
-/* Keyframes                                                           */
-/* ------------------------------------------------------------------ */
 
 @keyframes glow {
   0% {
@@ -117,7 +112,6 @@ body {
   }
 }
 
-/* Subtle chromatic aberration — hologram, not broken TV */
 @keyframes chroma {
   0%,
   100% {
@@ -214,10 +208,6 @@ body {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Utility classes                                                     */
-/* ------------------------------------------------------------------ */
-
 /* Glass surface.
    In the `components` layer so utilities (e.g. border-0) can override it. */
 @layer components {
@@ -267,7 +257,6 @@ body {
   }
 }
 
-/* Holographic gradient text */
 .holo-text {
   background: linear-gradient(
     100deg,
@@ -286,14 +275,12 @@ body {
   animation: var(--animate-holo);
 }
 
-/* Outlined (hollow) brutalist text */
 .text-stroke-cyan {
   color: transparent;
   -webkit-text-stroke: 2px rgba(34, 211, 238, 0.85);
   text-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
 }
 
-/* Neon text glows */
 .glow-cyan {
   text-shadow:
     0 0 8px rgba(34, 211, 238, 0.6),
@@ -305,7 +292,6 @@ body {
     0 0 24px rgba(232, 121, 249, 0.35);
 }
 
-/* Corner viewfinder brackets on a fixed frame */
 .viewfinder::before,
 .viewfinder::after {
   content: '';
@@ -349,7 +335,6 @@ body {
   );
 }
 
-/* Fine film grain */
 .grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
   /* feTurbulence noise is very expensive to rasterise; cache it on its own
@@ -368,7 +353,6 @@ body {
   font-family: var(--font-digital) !important;
 }
 
-/* Odometer fast animation */
 .odometer-fast .odometer.odometer-animating-up .odometer-ribbon-inner,
 .odometer-fast .odometer.odometer-animating-down .odometer-ribbon-inner {
   transition: transform 1s ease-in-out !important;
