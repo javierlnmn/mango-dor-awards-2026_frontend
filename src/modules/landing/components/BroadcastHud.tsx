@@ -1,10 +1,13 @@
 const SignalBars = () => (
   <span className="flex items-end gap-[3px]">
-    {[0, 1, 2, 3].map((i) => (
+    {[0, 1, 2, 3].map(barIndex => (
       <span
-        key={i}
+        key={barIndex}
         className="animate-signal block w-[3px] origin-bottom bg-cyan-300"
-        style={{ height: 6 + i * 3, animationDelay: `${i * 0.18}s` }}
+        style={{
+          height: 6 + barIndex * 3,
+          animationDelay: `${barIndex * 0.18}s`,
+        }}
       />
     ))}
   </span>

@@ -4,16 +4,11 @@ import { revealOnView } from '@/lib/motion';
 import GlitchHeadline from '@/modules/landing/components/GlitchHeadline';
 import Background from '@/ui/Background';
 
-/**
- * Fully self-contained — brings its own backdrop rather than relying on the
- * app's Layout, so it can be rendered with no router/sidebar/shell around it.
- */
 const WipPage = () => (
   <div className="viewfinder relative min-h-screen w-full overflow-x-hidden text-white">
     <Background />
 
     <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
-      {/* Extra darkness, scoped to this page only — the shared Background stays subtle for every other route. */}
       <div className="pointer-events-none absolute inset-0 bg-black/60" />
       <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.92)_100%)]" />
       <div className="animate-flicker pointer-events-none absolute inset-0 bg-black/20" />

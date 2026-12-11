@@ -13,7 +13,7 @@ import VcrSteps from '@/modules/landing/components/VcrSteps';
 import {
   NAV_CHANNELS,
   PROGRAM_GUIDE,
-  STEPS,
+  VOTING_STEPS,
 } from '@/modules/landing/config/content';
 import { revealOnView } from '@/lib/motion';
 import SectionHeading from '@/ui/SectionHeading';
@@ -23,7 +23,6 @@ const HomePage = () => {
     <>
       <Hero />
 
-      {/* Programming grid */}
       <motion.section
         {...revealOnView}
         id="programming"
@@ -38,7 +37,6 @@ const HomePage = () => {
         </div>
       </motion.section>
 
-      {/* Chyron */}
       <motion.div
         {...revealOnView}
         id="categories"
@@ -47,7 +45,6 @@ const HomePage = () => {
         <Chyron items={CATEGORIES} />
       </motion.div>
 
-      {/* Channel nav */}
       <motion.section
         {...revealOnView}
         className="mx-auto max-w-6xl px-6 pb-20 md:px-12"
@@ -77,15 +74,13 @@ const HomePage = () => {
       </motion.section>
 
       <div className="mx-auto flex max-w-6xl flex-col gap-24 px-6 pb-32 md:px-12">
-        {/* Steps */}
         <motion.section {...revealOnView} id="vote" className="scroll-mt-20">
           <SectionHeading label="Guía de Programación" title="Cómo votar" />
           <div className="mt-10">
-            <VcrSteps steps={STEPS} />
+            <VcrSteps steps={VOTING_STEPS} />
           </div>
         </motion.section>
 
-        {/* Countdown */}
         <motion.section
           {...revealOnView}
           id="countdown"
@@ -110,12 +105,11 @@ const HomePage = () => {
           </div>
         </motion.section>
 
-        {/* Outro */}
         <motion.section
           {...revealOnView}
           className="flex flex-col items-center gap-6 border-t border-white/10 pt-16 text-center"
         >
-          <GlitchHeadline holo className="text-4xl md:text-6xl">
+          <GlitchHeadline holographic className="text-4xl md:text-6xl">
             Sintoniza.
           </GlitchHeadline>
           <PlayButton>Próximamente</PlayButton>

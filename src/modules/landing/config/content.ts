@@ -10,7 +10,6 @@ import {
   FaVoteYea,
 } from 'react-icons/fa';
 
-/** "Qué verás esta noche" — tabs explaining what the awards are. */
 export interface GuideTopic {
   icon: IconType;
   label: string;
@@ -45,7 +44,6 @@ export const PROGRAM_GUIDE: GuideTopic[] = [
   },
 ];
 
-/** Quick-access channel cards linking to the site's other pages. */
 export interface NavChannel {
   icon: IconType;
   title: string;
@@ -70,14 +68,13 @@ export const NAV_CHANNELS: NavChannel[] = [
   },
 ];
 
-/** "Cómo sintonizar" — the voting flow steps. */
-export interface Step {
+export interface VotingStep {
   title: string;
   description: string;
   icon: IconType;
 }
 
-export const STEPS: Step[] = [
+export const VOTING_STEPS: VotingStep[] = [
   {
     title: 'Cuenta requerida',
     description: 'Regístrate o inicia sesión para poder participar.',
@@ -100,13 +97,12 @@ export const STEPS: Step[] = [
   },
 ];
 
-/** Hero stat strip. */
-export interface Stat {
+export interface HeroStat {
   value: string;
   label: string;
 }
 
-export const STATS: Stat[] = [
+export const HERO_STATS: HeroStat[] = [
   { value: '08', label: 'Categorías' },
   { value: '∞', label: 'Egos en juego' },
   { value: '01', label: 'Noche decisiva' },

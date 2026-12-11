@@ -12,39 +12,36 @@ interface TimeLeft {
   seconds: number;
 }
 
+const NO_TIME_LEFT: TimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
 interface TimecodeProps {
   targetDate: Date;
 }
 
 const Timecode = ({ targetDate }: TimecodeProps) => {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(NO_TIME_LEFT);
 
   useEffect(() => {
-    const tick = () => {
-      const diff = +targetDate - +new Date();
+    const updateTimeLeft = () => {
+      const millisecondsLeft = +targetDate - +new Date();
       setTimeLeft(
-        diff > 0
+        millisecondsLeft > 0
           ? {
-            days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-            hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-            minutes: Math.floor((diff / 1000 / 60) % 60),
-            seconds: Math.floor((diff / 1000) % 60),
+            days: Math.floor(millisecondsLeft / (1000 * 60 * 60 * 24)),
+            hours: Math.floor((millisecondsLeft / (1000 * 60 * 60)) % 24),
+            minutes: Math.floor((millisecondsLeft / 1000 / 60) % 60),
+            seconds: Math.floor((millisecondsLeft / 1000) % 60),
           }
-          : { days: 0, hours: 0, minutes: 0, seconds: 0 }
+          : NO_TIME_LEFT
       );
     };
 
-    tick();
-    const timer = setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    updateTimeLeft();
+    const intervalId = setInterval(updateTimeLeft, 1000);
+    return () => clearInterval(intervalId);
   }, [targetDate]);
 
-  const units = [
+  const timeUnits = [
     { label: 'Días', value: timeLeft.days },
     { label: 'Horas', value: timeLeft.hours },
     { label: 'Min', value: timeLeft.minutes },
@@ -53,7 +50,7 @@ const Timecode = ({ targetDate }: TimecodeProps) => {
 
   return (
     <div className="flex flex-wrap items-end justify-end gap-x-8 gap-y-6 md:gap-x-14">
-      {units.map((unit) => (
+      {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-end">
           <div
             className="odometer-fast text-5xl font-black leading-none text-white md:text-6xl"

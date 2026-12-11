@@ -11,13 +11,11 @@ interface ChannelCardProps {
   description: React.ReactNode;
   to: string;
   className?: string;
-  /** Direction the card slides on hover. @default 'up' */
   hoverDirection?: 'up' | 'left' | 'right';
-  /** Whether the card rises above its siblings on hover. @default true */
   raiseOnHover?: boolean;
 }
 
-const HOVER_TRANSLATE = {
+const HOVER_TRANSLATE_CLASSES = {
   up: 'hover:-translate-y-1',
   left: 'hover:-translate-x-2',
   right: 'hover:translate-x-2',
@@ -33,31 +31,35 @@ const ChannelCard = ({
   hoverDirection = 'up',
   raiseOnHover = true,
 }: ChannelCardProps) => {
-  const ref = useRef<HTMLAnchorElement>(null);
+  const cardRef = useRef<HTMLAnchorElement>(null);
 
-  const handleMove = (e: MouseEvent<HTMLAnchorElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-    el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  const moveSpotlightToCursor = (event: MouseEvent<HTMLAnchorElement>) => {
+    const card = cardRef.current;
+    if (!card) return;
+    const cardBounds = card.getBoundingClientRect();
+    card.style.setProperty(
+      '--spotlight-x',
+      `${event.clientX - cardBounds.left}px`
+    );
+    card.style.setProperty(
+      '--spotlight-y',
+      `${event.clientY - cardBounds.top}px`
+    );
   };
 
   return (
     <Link
-      ref={ref}
+      ref={cardRef}
       to={to}
-      onMouseMove={handleMove}
+      onMouseMove={moveSpotlightToCursor}
       className={cn(
         'group glass holo-border relative z-0 block overflow-hidden rounded-xl p-6 transition-transform duration-300',
         raiseOnHover && 'hover:z-10',
-        HOVER_TRANSLATE[hoverDirection],
+        HOVER_TRANSLATE_CLASSES[hoverDirection],
         className
       )}
     >
-      {/* Cursor-follow spotlight */}
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [background:radial-gradient(240px_circle_at_var(--mx,50%)_var(--my,50%),rgba(34,211,238,0.14),transparent_70%)] group-hover:opacity-100" />
-      {/* Holographic sheen sweep */}
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [background:radial-gradient(240px_circle_at_var(--spotlight-x,50%)_var(--spotlight-y,50%),rgba(34,211,238,0.14),transparent_70%)] group-hover:opacity-100" />
       <div className="pointer-events-none absolute inset-0 -translate-x-full skew-x-12 bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
       <div className="relative">

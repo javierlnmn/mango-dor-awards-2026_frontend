@@ -8,20 +8,20 @@ interface ExplainerTabsProps {
 }
 
 const ExplainerTabs = ({ topics }: ExplainerTabsProps) => {
-  const [active, setActive] = useState(0);
-  const current = topics[active];
+  const [activeTopicIndex, setActiveTopicIndex] = useState(0);
+  const activeTopic = topics[activeTopicIndex];
 
   return (
     <div className="glass holo-border grid gap-2 rounded-xl p-2 md:grid-cols-[220px_1fr] md:gap-0 md:p-3">
       <div className="flex gap-2 overflow-x-auto md:flex-col md:overflow-visible">
         {topics.map((topic, index) => {
-          const isActive = index === active;
+          const isActive = index === activeTopicIndex;
           const Icon = topic.icon;
           return (
             <button
               key={topic.label}
               type="button"
-              onClick={() => setActive(index)}
+              onClick={() => setActiveTopicIndex(index)}
               className={`group flex shrink-0 items-center gap-3 rounded-lg px-4 py-3 text-left font-mono-retro text-xs uppercase tracking-widest transition-colors duration-300 md:shrink ${
                 isActive
                   ? 'bg-cyan-400/10 text-cyan-200 shadow-[inset_0_0_0_1px_rgba(34,211,238,0.4)]'
@@ -44,17 +44,17 @@ const ExplainerTabs = ({ topics }: ExplainerTabsProps) => {
       <div className="relative min-h-[220px] overflow-hidden rounded-lg p-6 md:p-10">
         <AnimatePresence mode="wait">
           <motion.div
-            key={current.label}
+            key={activeTopic.label}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
           >
             <h3 className="font-display mb-4 text-2xl uppercase text-white md:text-3xl">
-              {current.title}
+              {activeTopic.title}
             </h3>
             <p className="max-w-xl text-sm leading-relaxed text-white/60 md:text-base">
-              {current.body}
+              {activeTopic.body}
             </p>
           </motion.div>
         </AnimatePresence>

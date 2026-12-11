@@ -3,7 +3,7 @@ interface ChyronProps {
 }
 
 const Chyron = ({ items }: ChyronProps) => {
-  const loop = [...items, ...items];
+  const loopedItems = [...items, ...items];
 
   return (
     <div className="glass relative flex w-full items-stretch overflow-hidden border-y border-cyan-400/25">
@@ -15,12 +15,11 @@ const Chyron = ({ items }: ChyronProps) => {
       </span>
 
       <div className="relative flex-1 overflow-hidden">
-        {/* edge fades — anchored to the ticker column so they always align */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-ink/70 to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-ink/70 to-transparent" />
 
         <div className="animate-ticker flex w-max items-center gap-10 whitespace-nowrap py-3 font-mono-retro text-sm text-white/80">
-          {loop.map((item, index) => (
+          {loopedItems.map((item, index) => (
             <span key={`${item}-${index}`} className="flex items-center gap-3">
               <span className="text-cyan-300">
                 {String((index % items.length) + 1).padStart(2, '0')} ▸

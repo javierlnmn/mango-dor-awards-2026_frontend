@@ -13,7 +13,6 @@ interface VcrStepsProps {
 const VcrSteps = ({ steps }: VcrStepsProps) => {
   return (
     <ol className="font-mono-retro relative">
-      {/* signal path spine */}
       <span className="absolute bottom-6 left-[19px] top-6 w-px bg-gradient-to-b from-fuchsia-400/40 via-violet-400/20 to-cyan-400/40" />
 
       {steps.map((step, index) => {
