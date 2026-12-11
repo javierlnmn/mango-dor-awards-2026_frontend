@@ -1,7 +1,7 @@
+import { useMemo } from 'react';
 import { motion } from 'motion/react';
 
 import { SITE } from '@/config/site';
-import { CATEGORIES } from '@/modules/categories/config/categories';
 import ChannelCard from '@/modules/landing/components/ChannelCard';
 import Chyron from '@/modules/landing/components/Chyron';
 import ExplainerTabs from '@/modules/landing/components/ExplainerTabs';
@@ -10,15 +10,24 @@ import Hero from '@/modules/landing/components/Hero';
 import PlayButton from '@/modules/landing/components/PlayButton';
 import Timecode from '@/modules/landing/components/Timecode';
 import VcrSteps from '@/modules/landing/components/VcrSteps';
+import { CATEGORIES } from '@/modules/categories/config/categories';
 import {
   NAV_CHANNELS,
   PROGRAM_GUIDE,
   VOTING_STEPS,
 } from '@/modules/landing/config/content';
 import { revealOnView } from '@/lib/motion';
+import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 import SectionHeading from '@/ui/SectionHeading';
 
 const HomePage = () => {
+  const { data: liveVoting } = useLiveVoting();
+  const votingUnlockDatetime = liveVoting?.voting_unlock_datetime;
+  const votingUnlockDate = useMemo(
+    () => (votingUnlockDatetime ? new Date(votingUnlockDatetime) : null),
+    [votingUnlockDatetime]
+  );
+
   return (
     <>
       <Hero />
@@ -90,19 +99,28 @@ const HomePage = () => {
             label="En Directo"
             title="Cuenta atrás para la gran noche"
           />
-          <p className="mt-4 text-white/60">
-            La revelación de los ganadores será el{' '}
-            <span className="text-cyan-200 glow-cyan">
-              {SITE.revealDate.toLocaleDateString('es-ES', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-              })}
-            </span>
-          </p>
-          <div className="mt-10 flex justify-end">
-            <Timecode targetDate={SITE.revealDate} />
-          </div>
+          {votingUnlockDate ? (
+            <>
+              <p className="mt-4 text-white/60">
+                La gala y la votación empiezan el{' '}
+                <span className="text-cyan-200 glow-cyan">
+                  {votingUnlockDate.toLocaleString('es-ES', {
+                    day: 'numeric',
+                    month: 'long',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
+                </span>
+              </p>
+              <div className="mt-10 flex justify-end">
+                <Timecode targetDate={votingUnlockDate} />
+              </div>
+            </>
+          ) : (
+            <p className="mt-4 text-white/60">
+              La fecha de la gala se anunciará muy pronto.
+            </p>
+          )}
         </motion.section>
 
         <motion.section
