@@ -1,12 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 import { authTokenStorage } from '@/lib/api/AuthTokenStorage';
 import { authApi } from '@/modules/auth/api/AuthApi';
 
 const CURRENT_USER_QUERY_KEY = ['auth', 'currentUser'];
 
+export interface LogoutRedirectState {
+  hasLoggedOut: boolean;
+}
+
 export const useAuth = () => {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const currentUserQuery = useQuery({
     queryKey: CURRENT_USER_QUERY_KEY,
@@ -26,7 +32,11 @@ export const useAuth = () => {
 
   const logoutMutation = useMutation({
     mutationFn: () => authApi.logout(),
-    onSettled: () => queryClient.clear(),
+    onSettled: () => {
+      queryClient.clear();
+      const logoutRedirectState: LogoutRedirectState = { hasLoggedOut: true };
+      navigate('/access', { state: logoutRedirectState });
+    },
   });
 
   return {

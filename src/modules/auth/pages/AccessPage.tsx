@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
 import { FiArrowRight, FiLogOut } from 'react-icons/fi';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 import { ApiError } from '@/lib/api/ApiClient';
-import { useAuth } from '@/modules/auth/hooks/useAuth';
+import {
+  type LogoutRedirectState,
+  useAuth,
+} from '@/modules/auth/hooks/useAuth';
 import SectionHeading from '@/ui/SectionHeading';
 
 const describeLoginError = (error: Error) =>
@@ -24,6 +27,7 @@ const CornerBrackets = () => (
 const AccessPage = () => {
   const { currentUser, googleLoginMutation, logoutMutation } = useAuth();
   const [hasGoogleSignInFailed, setHasGoogleSignInFailed] = useState(false);
+  const logoutRedirectState = useLocation().state as LogoutRedirectState | null;
 
   const loginErrorMessage = googleLoginMutation.error
     ? describeLoginError(googleLoginMutation.error)
@@ -89,6 +93,12 @@ const AccessPage = () => {
           </>
         ) : (
           <>
+            {logoutRedirectState?.hasLoggedOut && (
+              <p className="font-mono-retro mb-6 flex items-center justify-center gap-2 text-xs uppercase tracking-[0.3em] text-cyan-200">
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+                Sesión cerrada. Hasta pronto.
+              </p>
+            )}
             <p className="text-center leading-relaxed text-white/55">
               Solo los invitados pueden votar. Entra con la cuenta de Google
               que nos diste.
