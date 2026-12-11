@@ -14,7 +14,7 @@ const PageTransition = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
+    <AnimatePresence mode="wait">
       <motion.div
         key={pathname}
         variants={prefersReducedMotion ? pageVariantsReduced : pageVariants}
