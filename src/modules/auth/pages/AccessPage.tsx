@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import { GoogleLogin } from '@react-oauth/google';
+import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 
 import { ApiError } from '@/lib/api/ApiClient';
@@ -86,7 +86,6 @@ const AccessPage = () => {
               shape="rectangular"
               size="medium"
               text="signin_with"
-              locale="es"
             />
           </div>
           {googleLoginMutation.isPending && (
