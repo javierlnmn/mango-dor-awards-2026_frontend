@@ -1,6 +1,6 @@
 import { authTokenStorage, type AuthTokenStorage } from '@/lib/api/AuthTokenStorage';
 
-type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export class ApiError extends Error {
   readonly status: number;
@@ -29,6 +29,10 @@ export class ApiClient {
 
   post<ResponseData>(path: string, body?: unknown) {
     return this.request<ResponseData>('POST', path, body);
+  }
+
+  put<ResponseData>(path: string, body: unknown) {
+    return this.request<ResponseData>('PUT', path, body);
   }
 
   patch<ResponseData>(path: string, body: unknown) {
