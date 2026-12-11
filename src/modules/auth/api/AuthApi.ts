@@ -8,6 +8,7 @@ export interface User {
   last_name: string;
   date_joined: string;
   last_login: string | null;
+  is_staff: boolean;
 }
 
 interface AuthSession {
