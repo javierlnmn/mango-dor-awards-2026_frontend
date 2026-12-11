@@ -130,7 +130,7 @@ const HomePage = () => {
           <GlitchHeadline holographic className="text-4xl md:text-6xl">
             Sintoniza.
           </GlitchHeadline>
-          <PlayButton>Próximamente</PlayButton>
+          <PlayButton to="/voting">Próximamente</PlayButton>
           <p className="font-mono-retro text-xs text-white/40">
             {SITE.fullName} © {SITE.edition} — transmisión no oficial entre
             amigos.
