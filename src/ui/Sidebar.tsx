@@ -1,17 +1,66 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 import { Link, useLocation } from 'react-router-dom';
 
 import logo from '@/assets/logo.png';
 import { NAV_ITEMS } from '@/config/navigation';
+import { useAuth } from '@/modules/auth/hooks/useAuth';
 
 interface NavContentProps {
   activePath: string;
   onNavigate: () => void;
 }
 
-const NavContent = ({ activePath, onNavigate }: NavContentProps) => (
+interface AccessLinkProps {
+  onNavigate: () => void;
+}
+
+const AccessLink = ({ onNavigate }: AccessLinkProps) => (
+  <Link
+    to="/access"
+    onClick={onNavigate}
+    className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-sm border border-cyan-300/40 px-4 py-3 font-mono-retro text-[11px] uppercase tracking-[0.3em] text-cyan-100 transition-colors duration-300 hover:text-ink"
+  >
+    <span className="absolute inset-0 origin-left scale-x-0 bg-cyan-300 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+    <span className="relative flex items-center gap-2">
+      <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-400 transition-colors duration-300 group-hover:bg-ink" />
+      Acceder
+    </span>
+    <FiArrowRight className="relative transition-transform duration-300 group-hover:translate-x-1" />
+  </Link>
+);
+
+interface SignedInUserPanelProps {
+  firstName: string;
+}
+
+const SignedInUserPanel = ({ firstName }: SignedInUserPanelProps) => {
+  const { logoutMutation } = useAuth();
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-sm border border-cyan-300/20 px-4 py-3 font-mono-retro text-[11px] uppercase tracking-[0.3em] text-cyan-100">
+      <span className="flex min-w-0 items-center gap-2">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+        <span className="truncate">{firstName}</span>
+      </span>
+      <button
+        type="button"
+        aria-label="Cerrar sesión"
+        onClick={() => logoutMutation.mutate()}
+        disabled={logoutMutation.isPending}
+        className="text-white/45 transition-colors duration-300 hover:text-fuchsia-300 disabled:opacity-50"
+      >
+        <FiLogOut />
+      </button>
+    </div>
+  );
+};
+
+const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
+  const { currentUser } = useAuth();
+
+  return (
   <div className="flex h-full flex-col p-6">
     <Link to="/" onClick={onNavigate} className="group flex items-center gap-3">
       <img
@@ -63,25 +112,19 @@ const NavContent = ({ activePath, onNavigate }: NavContentProps) => (
     </nav>
 
     <div className="mt-6">
-      <Link
-        to="/access"
-        onClick={onNavigate}
-        className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-sm border border-cyan-300/40 px-4 py-3 font-mono-retro text-[11px] uppercase tracking-[0.3em] text-cyan-100 transition-colors duration-300 hover:text-ink"
-      >
-        <span className="absolute inset-0 origin-left scale-x-0 bg-cyan-300 transition-transform duration-300 ease-out group-hover:scale-x-100" />
-        <span className="relative flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-400 transition-colors duration-300 group-hover:bg-ink" />
-          Acceder
-        </span>
-        <FiArrowRight className="relative transition-transform duration-300 group-hover:translate-x-1" />
-      </Link>
+      {currentUser ? (
+        <SignedInUserPanel firstName={currentUser.first_name} />
+      ) : (
+        <AccessLink onNavigate={onNavigate} />
+      )}
       <p className="font-mono-retro mt-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/25">
         <span className="animate-blink text-fuchsia-400">●</span>
         Señal estable
       </p>
     </div>
   </div>
-);
+  );
+};
 
 const RightEdge = () => (
   <span className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-cyan-400/35 to-transparent" />
