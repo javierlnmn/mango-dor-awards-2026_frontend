@@ -1,5 +1,6 @@
 import { createBrowserRouter, Outlet } from 'react-router-dom';
 
+import AccessPage from '@/modules/auth/pages/AccessPage';
 import CandidatesPage from '@/modules/candidates/pages/CandidatesPage';
 import CategoriesPage from '@/modules/categories/pages/CategoriesPage';
 import HomePage from '@/modules/landing/pages/HomePage';
@@ -17,16 +18,7 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/candidates', element: <CandidatesPage /> },
       { path: '/categories', element: <CategoriesPage /> },
-      {
-        path: '/access',
-        element: (
-          <PagePlaceholder
-            label="Acceso · Cuenta"
-            title="Acceder"
-            description="El registro y el inicio de sesión abrirán pronto."
-          />
-        ),
-      },
+      { path: '/access', element: <AccessPage /> },
       {
         path: '*',
         element: (
