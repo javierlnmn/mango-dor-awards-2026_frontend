@@ -30,15 +30,12 @@ export default tseslint.config([
         'warn',
         { allowConstantExport: true },
       ],
-      // Import sorting rules
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
-      // Indentation and formatting
       'indent': ['error', 2],
       'no-trailing-spaces': 'error',
       'no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0 }],
       'eol-last': ['error', 'always'],
-      // TypeScript specific
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',

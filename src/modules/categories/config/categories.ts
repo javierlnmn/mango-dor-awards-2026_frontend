@@ -1,4 +1,3 @@
-/** Award categories — shared domain data (chyron, categorías page, results…). */
 export const CATEGORIES = [
   'Mejor Meme del Año',
   'El Más Dramático',
