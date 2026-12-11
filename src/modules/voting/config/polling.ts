@@ -1,0 +1,1 @@
+export const LIVE_POLLING_INTERVAL_MS = 2000;
