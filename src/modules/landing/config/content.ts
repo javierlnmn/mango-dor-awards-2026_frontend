@@ -102,6 +102,15 @@ export interface HeroStat {
   label: string;
 }
 
+export const CHYRON_MESSAGES = [
+  'Ocho categorías',
+  'Votación en directo',
+  'Categorías secretas hasta la gala',
+  'Sin jurados',
+  'Solo invitados',
+  'Ganadores revelados al momento',
+];
+
 export const HERO_STATS: HeroStat[] = [
   { value: '08', label: 'Categorías' },
   { value: '∞', label: 'Egos en juego' },

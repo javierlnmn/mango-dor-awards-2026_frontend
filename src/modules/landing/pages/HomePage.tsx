@@ -10,8 +10,8 @@ import Hero from '@/modules/landing/components/Hero';
 import PlayButton from '@/modules/landing/components/PlayButton';
 import Timecode from '@/modules/landing/components/Timecode';
 import VcrSteps from '@/modules/landing/components/VcrSteps';
-import { CATEGORIES } from '@/modules/categories/config/categories';
 import {
+  CHYRON_MESSAGES,
   NAV_CHANNELS,
   PROGRAM_GUIDE,
   VOTING_STEPS,
@@ -48,10 +48,10 @@ const HomePage = () => {
 
       <motion.div
         {...revealOnView}
-        id="categories"
+        id="chyron"
         className="my-20 w-full scroll-mt-20"
       >
-        <Chyron items={CATEGORIES} />
+        <Chyron items={CHYRON_MESSAGES} />
       </motion.div>
 
       <motion.section

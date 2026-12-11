@@ -11,7 +11,7 @@ const Chyron = ({ items }: ChyronProps) => {
 
       <span className="font-display relative z-10 flex shrink-0 items-center gap-2 bg-gradient-to-r from-fuchsia-500 to-fuchsia-400 px-4 py-3 text-sm uppercase tracking-wide text-black shadow-[0_0_24px_-4px_rgba(232,121,249,0.8)]">
         <span className="animate-blink h-2 w-2 rounded-full bg-black/80" />
-        Categorías · En Vivo
+        Gala · En Vivo
       </span>
 
       <div className="relative flex-1 overflow-hidden">
