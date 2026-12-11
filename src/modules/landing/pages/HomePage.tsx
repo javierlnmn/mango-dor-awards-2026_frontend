@@ -8,7 +8,7 @@ import ExplainerTabs from '@/modules/landing/components/ExplainerTabs';
 import GlitchHeadline from '@/modules/landing/components/GlitchHeadline';
 import Hero from '@/modules/landing/components/Hero';
 import PlayButton from '@/modules/landing/components/PlayButton';
-import Timecode from '@/modules/landing/components/Timecode';
+import Timecode from '@/ui/Timecode';
 import VcrSteps from '@/modules/landing/components/VcrSteps';
 import {
   CHYRON_MESSAGES,
