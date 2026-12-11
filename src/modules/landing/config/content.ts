@@ -3,10 +3,8 @@ import {
   FaBroadcastTower,
   FaGlassCheers,
   FaListUl,
-  FaSearch,
   FaTrophy,
   FaUserCircle,
-  FaUsers,
   FaVoteYea,
 } from 'react-icons/fa';
 
@@ -34,13 +32,13 @@ export const PROGRAM_GUIDE: GuideTopic[] = [
     icon: FaVoteYea,
     label: 'Votación',
     title: 'El público decide, los números no mienten',
-    body: 'Cada categoría tiene sus nominados. Se vota, se cuenta y gana quien más votos reúna. Sin jurados, sin favoritismos — solo el veredicto colectivo.',
+    body: 'El presentador abre cada categoría en directo. Repartes 4, 2 y 1 puntos entre los nominados y ves crecer los votos al momento, sin saber quién va ganando hasta la revelación.',
   },
   {
     icon: FaGlassCheers,
     label: 'La gala',
     title: 'Una noche, un ganador por categoría',
-    body: 'El día de la gala se cierra la votación y se anuncian los ganadores en directo. Trofeos, algún discurso improvisado y, seguramente, alguna sorpresa incómoda garantizada.',
+    body: 'Toda la votación ocurre durante la gala, categoría a categoría. Cada ganador se revela en directo. Trofeos, algún discurso improvisado y, seguramente, alguna sorpresa incómoda garantizada.',
   },
 ];
 
@@ -53,18 +51,18 @@ export interface NavChannel {
 
 export const NAV_CHANNELS: NavChannel[] = [
   {
-    icon: FaUsers,
-    title: 'Candidatos',
+    icon: FaVoteYea,
+    title: 'Votación',
     description:
-      'Quiénes se juegan el trofeo esta noche. Cada uno postulado por sus propios méritos (o desastres).',
-    to: '/candidates',
+      'La gala en directo. Cada categoría se abre, se vota y se revela en el momento.',
+    to: '/voting',
   },
   {
-    icon: FaTrophy,
-    title: 'Categorías',
+    icon: FaUserCircle,
+    title: 'Acceso',
     description:
-      'Los premios en juego. De lo más honorable a lo más absurdo, todo se vota igual.',
-    to: '/categories',
+      'Entra con tu cuenta de invitado para poder votar durante la gala.',
+    to: '/access',
   },
 ];
 
@@ -81,18 +79,18 @@ export const VOTING_STEPS: VotingStep[] = [
     icon: FaUserCircle,
   },
   {
-    title: 'Buscar categorías',
-    description: 'Explora las categorías y conoce a los nominados.',
-    icon: FaSearch,
+    title: 'Sintonizar la gala',
+    description: 'Entra en la votación y espera a que se abra la primera categoría.',
+    icon: FaBroadcastTower,
   },
   {
     title: 'Repartir los votos',
-    description: 'Distribuye tus votos entre tus candidatos favoritos.',
+    description: 'Reparte 4, 2 y 1 puntos entre tus nominados favoritos.',
     icon: FaVoteYea,
   },
   {
-    title: 'Resultados',
-    description: 'Llegado el día, descubre quién se lleva cada trofeo.',
+    title: 'La revelación',
+    description: 'Al cerrar cada categoría, se desvela quién se lleva el trofeo.',
     icon: FaTrophy,
   },
 ];

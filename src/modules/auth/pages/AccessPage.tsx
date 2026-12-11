@@ -44,7 +44,7 @@ const AccessPage = () => {
   };
 
   if (isLoadingCurrentUser) return null;
-  if (currentUser) return <Navigate to="/categories" replace />;
+  if (currentUser) return <Navigate to="/voting" replace />;
 
   return (
     <section className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 md:px-12">

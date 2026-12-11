@@ -5,6 +5,5 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Inicio' },
-  { href: '/candidates', label: 'Candidatos' },
-  { href: '/categories', label: 'Categorías' },
+  { href: '/voting', label: 'Votación' },
 ];
