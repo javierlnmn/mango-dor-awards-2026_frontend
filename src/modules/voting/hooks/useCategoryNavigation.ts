@@ -30,9 +30,6 @@ export const useCategoryNavigation = (
     viewedPosition: viewedIndex + 1,
     previousCategory: navigableCategories[viewedIndex - 1] ?? null,
     nextCategory: navigableCategories[viewedIndex + 1] ?? null,
-    liveCategory:
-      navigableCategories.find(category => category.id === liveCategoryId) ??
-      null,
     viewCategory: setViewedCategoryId,
   };
 };
