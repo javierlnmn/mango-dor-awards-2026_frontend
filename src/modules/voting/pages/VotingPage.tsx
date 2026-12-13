@@ -109,7 +109,7 @@ const VotingPage = () => {
                   No se ha podido guardar tu voto. Inténtalo de nuevo.
                 </p>
               )}
-              <div className="grid gap-4 xl:grid-cols-2">
+              <div className="grid items-start gap-4 xl:grid-cols-2">
                 {category.nominees.map(nominee => (
                   <NomineeCard
                     key={nominee.id}
