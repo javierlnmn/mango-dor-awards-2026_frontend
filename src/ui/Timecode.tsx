@@ -53,10 +53,11 @@ const Timecode = ({ targetDate }: TimecodeProps) => {
       {timeUnits.map((unit) => (
         <div key={unit.label} className="flex flex-col items-end">
           <div
-            className="odometer-fast text-5xl font-black leading-none text-white md:text-6xl"
+            className="odometer-fast flex text-5xl font-black leading-none text-white md:text-6xl"
             style={{ textShadow: `0 0 26px ${withAlpha(palette.cyan, 0.45)}` }}
           >
-            <Odometer value={unit.value} format="dd" />
+            <Odometer value={Math.floor(unit.value / 10)} format="d" />
+            <Odometer value={unit.value % 10} format="d" />
           </div>
           <span className="font-mono-retro mt-4 text-[10px] uppercase tracking-[0.35em] text-cyan-300/60">
             {unit.label}
