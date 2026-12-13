@@ -58,7 +58,7 @@ const SignedInUserPanel = ({ firstName }: SignedInUserPanelProps) => {
 };
 
 const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
-  const { currentUser } = useAuth();
+  const { currentUser, isLoadingCurrentUser } = useAuth();
 
   return (
   <div className="flex h-full flex-col p-6">
@@ -114,9 +114,8 @@ const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
     </nav>
 
     <div className="mt-6">
-      {currentUser ? (
-        <SignedInUserPanel firstName={currentUser.first_name} />
-      ) : (
+      {currentUser && <SignedInUserPanel firstName={currentUser.first_name} />}
+      {!currentUser && !isLoadingCurrentUser && (
         <AccessLink onNavigate={onNavigate} />
       )}
       <p className="font-mono-retro mt-4 flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/25">
