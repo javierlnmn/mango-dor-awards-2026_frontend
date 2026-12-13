@@ -83,7 +83,9 @@ const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
         Navegación
       </p>
       <ul className="space-y-1">
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.filter(
+          (item) => !item.isStaffOnly || currentUser?.is_staff
+        ).map((item) => {
           const isActive = activePath === item.href;
           return (
             <li key={item.href}>
