@@ -11,6 +11,7 @@ import CategoryHeader from '@/modules/voting/components/CategoryHeader';
 import LiveTally from '@/modules/voting/components/LiveTally';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
 import RevealPodium from '@/modules/voting/components/RevealPodium';
+import SignalLoader from '@/modules/voting/components/SignalLoader';
 import StandbyScreen from '@/modules/voting/components/StandbyScreen';
 import VoterAccessPrompt from '@/modules/voting/components/VoterAccessPrompt';
 import { useCategoryBoard } from '@/modules/voting/hooks/useCategoryBoard';
@@ -34,10 +35,11 @@ const STAGE_TRANSITION = {
 } as const;
 
 const VotingPage = () => {
-  const { currentUser } = useAuth();
+  const { currentUser, isLoadingCurrentUser } = useAuth();
   const { data: liveVoting, isError: isLiveVotingError } = useLiveVoting();
   const liveCategoryId = liveVoting?.live_category_id ?? null;
-  const { data: categories = [] } = useVotingCategories(liveCategoryId);
+  const { data: categories = [], isLoading: isLoadingCategories } =
+    useVotingCategories(liveCategoryId);
   const categoryNavigation = useCategoryNavigation(categories, liveCategoryId);
   const { boardQuery, ballotMutation } = useCategoryBoard(
     categoryNavigation.viewedCategory?.id ?? null
@@ -92,6 +94,11 @@ const VotingPage = () => {
         )}
 
         <AnimatePresence mode="wait">
+        {!board && (
+          <motion.div key="loading" {...STAGE_TRANSITION}>
+            <SignalLoader className="py-24" />
+          </motion.div>
+        )}
         {board && category.voting_status === 'revealed' && (
           <motion.div
             key="results"
@@ -154,7 +161,15 @@ const VotingPage = () => {
         ),
       };
     }
-    if (!liveVoting) return null;
+    const isLoadingLiveCategory =
+      liveVoting?.live_category_id != null &&
+      (isLoadingCategories || !categoryNavigation.viewedCategory);
+    if (!liveVoting || isLoadingCurrentUser || isLoadingLiveCategory) {
+      return {
+        key: 'loading',
+        content: <SignalLoader className="min-h-[calc(100dvh-8rem)]" />,
+      };
+    }
     if (!liveVoting.is_voting_unlocked) {
       return {
         key: 'before-unlock',
