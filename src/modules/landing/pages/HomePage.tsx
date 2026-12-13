@@ -12,6 +12,7 @@ import Timecode from '@/ui/Timecode';
 import VcrSteps from '@/modules/landing/components/VcrSteps';
 import {
   CHYRON_MESSAGES,
+  LIVE_CHYRON_MESSAGES,
   NAV_CHANNELS,
   PROGRAM_GUIDE,
   VOTING_STEPS,
@@ -28,6 +29,7 @@ const HomePage = () => {
     () => (votingUnlockDatetime ? new Date(votingUnlockDatetime) : null),
     [votingUnlockDatetime]
   );
+  const isGalaLive = liveVoting?.is_voting_unlocked ?? false;
 
   return (
     <>
@@ -52,7 +54,7 @@ const HomePage = () => {
         id="chyron"
         className="my-20 w-full scroll-mt-20"
       >
-        <Chyron items={CHYRON_MESSAGES} />
+        <Chyron items={isGalaLive ? LIVE_CHYRON_MESSAGES : CHYRON_MESSAGES} />
       </motion.div>
 
       <motion.section
@@ -91,6 +93,7 @@ const HomePage = () => {
           </div>
         </motion.section>
 
+        {!isGalaLive && (
         <motion.section
           {...revealOnView}
           id="countdown"
@@ -125,6 +128,7 @@ const HomePage = () => {
             )
           )}
         </motion.section>
+        )}
 
         <motion.section
           {...revealOnView}
@@ -133,7 +137,9 @@ const HomePage = () => {
           <GlitchHeadline holographic className="text-4xl md:text-6xl">
             Sintoniza.
           </GlitchHeadline>
-          <PlayButton to="/voting">Próximamente</PlayButton>
+          <PlayButton to="/voting">
+            {isGalaLive ? 'Ver la gala' : 'Próximamente'}
+          </PlayButton>
           <p className="font-mono-retro text-xs text-white/40">
             {SITE.fullName} © {SITE.edition} — transmisión no oficial entre
             amigos.

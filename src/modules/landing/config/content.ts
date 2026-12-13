@@ -109,6 +109,14 @@ export const CHYRON_MESSAGES = [
   'Ganadores revelados al momento',
 ];
 
+export const LIVE_CHYRON_MESSAGES = [
+  'Gala en directo',
+  'Vota ahora',
+  'Categorías reveladas una a una',
+  'Solo invitados',
+  'Ganadores revelados al momento',
+];
+
 export const HERO_STATS: HeroStat[] = [
   { value: '08', label: 'Categorías' },
   { value: '∞', label: 'Egos en juego' },
