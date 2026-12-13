@@ -21,7 +21,8 @@ import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 import SectionHeading from '@/ui/SectionHeading';
 
 const HomePage = () => {
-  const { data: liveVoting } = useLiveVoting();
+  const { data: liveVoting, isLoading: isLoadingLiveVoting } =
+    useLiveVoting();
   const votingUnlockDatetime = liveVoting?.voting_unlock_datetime;
   const votingUnlockDate = useMemo(
     () => (votingUnlockDatetime ? new Date(votingUnlockDatetime) : null),
@@ -117,9 +118,11 @@ const HomePage = () => {
               </div>
             </>
           ) : (
-            <p className="mt-4 text-white/60">
-              La fecha de la gala se anunciará muy pronto.
-            </p>
+            !isLoadingLiveVoting && (
+              <p className="mt-4 text-white/60">
+                La fecha de la gala se anunciará muy pronto.
+              </p>
+            )
           )}
         </motion.section>
 
