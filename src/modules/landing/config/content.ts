@@ -109,6 +109,13 @@ export const CHYRON_MESSAGES = [
   'Ganadores revelados al momento',
 ];
 
+export const FINISHED_CHYRON_MESSAGES = [
+  'Gala finalizada',
+  'Ganadores revelados',
+  'Gracias por votar',
+  'Hasta la próxima edición',
+];
+
 export const LIVE_CHYRON_MESSAGES = [
   'Gala en directo',
   'Vota ahora',
