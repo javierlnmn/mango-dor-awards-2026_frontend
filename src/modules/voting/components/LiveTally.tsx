@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 
 import { palette } from '@/lib/theme';
 import { type CategoryBoard } from '@/modules/voting/api/VotingApi';
@@ -76,16 +76,24 @@ const LiveTally = ({ board }: LiveTallyProps) => {
         Los nombres se desvelan en la revelación
       </p>
 
+      <AnimatePresence>
       {board.voting_status === 'closed' && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/70 text-center backdrop-blur-[2px]">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-ink/70 text-center backdrop-blur-[2px]"
+        >
           <p className="font-display animate-flicker text-2xl uppercase text-cyan-100">
             Votación cerrada
           </p>
           <p className="font-mono-retro text-[10px] uppercase tracking-[0.25em] text-white/50">
             Esperando la revelación
           </p>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 };

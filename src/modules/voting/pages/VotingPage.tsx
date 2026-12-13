@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { MotionConfig } from 'motion/react';
+import { type ReactNode, useMemo } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 
 import { cn } from '@/lib/cn';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
@@ -21,6 +21,18 @@ import { useVotingCategories } from '@/modules/voting/hooks/useVotingCategories'
 import { useVotingStatusControl } from '@/modules/voting/hooks/useVotingStatusControl';
 import { Ballot } from '@/modules/voting/lib/Ballot';
 import Timecode from '@/ui/Timecode';
+
+interface VotingStage {
+  key: string;
+  content: ReactNode;
+}
+
+const STAGE_TRANSITION = {
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -16 },
+  transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] },
+} as const;
 
 const VotingPage = () => {
   const { currentUser } = useAuth();
@@ -70,12 +82,22 @@ const VotingPage = () => {
           </p>
         )}
 
-        {!board ? null : category.voting_status === 'revealed' ? (
-          <div className="mx-auto mt-8 max-w-3xl">
+        <AnimatePresence mode="wait">
+        {board && category.voting_status === 'revealed' && (
+          <motion.div
+            key="results"
+            {...STAGE_TRANSITION}
+            className="mx-auto mt-8 max-w-3xl"
+          >
             <RevealPodium board={board} nominees={category.nominees} />
-          </div>
-        ) : (
-          <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10">
+          </motion.div>
+        )}
+        {board && category.voting_status !== 'revealed' && (
+          <motion.div
+            key="voting"
+            {...STAGE_TRANSITION}
+            className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:gap-10"
+          >
             <aside className="lg:sticky lg:top-8 lg:order-2 lg:self-start">
               <LiveTally board={board} />
             </aside>
@@ -103,25 +125,31 @@ const VotingPage = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </>
     );
   };
 
-  const renderStage = () => {
+  const getStage = (): VotingStage | null => {
     if (isLiveVotingError) {
-      return (
+      return {
+        key: 'signal-lost',
+        content: (
         <StandbyScreen
           signalLabel="Sin señal"
           title="Se ha perdido la conexión"
           description="No podemos conectar con la gala ahora mismo. La página lo volverá a intentar sola."
         />
-      );
+        ),
+      };
     }
     if (!liveVoting) return null;
     if (!liveVoting.is_voting_unlocked) {
-      return (
+      return {
+        key: 'before-unlock',
+        content: (
         <StandbyScreen
           signalLabel="Fuera de antena"
           title="La gala aún no ha empezado"
@@ -131,19 +159,28 @@ const VotingPage = () => {
             <Timecode targetDate={unlockDate} />
           )}
         </StandbyScreen>
-      );
+        ),
+      };
     }
     if (!categoryNavigation.viewedCategory) {
-      return (
+      return {
+        key: 'waiting-for-host',
+        content: (
         <StandbyScreen
           signalLabel="En antena"
           title="Esperando al presentador"
           description="La gala está a punto de empezar. La primera categoría aparecerá aquí en cuanto se abra la votación."
         />
-      );
+        ),
+      };
     }
-    return renderCategory(categoryNavigation.viewedCategory);
+    return {
+      key: `category-${categoryNavigation.viewedCategory.id}`,
+      content: renderCategory(categoryNavigation.viewedCategory),
+    };
   };
+
+  const stage = getStage();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -153,7 +190,13 @@ const VotingPage = () => {
           isAdmin && 'pb-32'
         )}
       >
-        {renderStage()}
+        <AnimatePresence mode="wait">
+          {stage && (
+            <motion.div key={stage.key} {...STAGE_TRANSITION}>
+              {stage.content}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
       {isAdmin && liveVoting?.is_voting_unlocked && (
         <AdminControlBar

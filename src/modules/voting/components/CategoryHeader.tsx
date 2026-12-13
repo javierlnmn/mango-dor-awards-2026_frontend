@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { FiChevronLeft, FiChevronRight, FiLock } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
@@ -30,17 +31,24 @@ const CategoryHeader = ({
             <span className="text-white/40">
               Categoría {String(position).padStart(2, '0')}
             </span>
-            <span
-              className={cn(
-                'flex items-center gap-2 rounded-sm border px-2 py-1',
-                statusDisplay.chipClassName
-              )}
-            >
-              {category.voting_status === 'open' && (
-                <span className="animate-blink h-1.5 w-1.5 rounded-full bg-fuchsia-400" />
-              )}
-          {statusDisplay.label}
-        </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={category.voting_status}
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className={cn(
+              'flex items-center gap-2 rounded-sm border px-2 py-1',
+              statusDisplay.chipClassName
+            )}
+          >
+            {category.voting_status === 'open' && (
+              <span className="animate-blink h-1.5 w-1.5 rounded-full bg-fuchsia-400" />
+            )}
+            {statusDisplay.label}
+          </motion.span>
+        </AnimatePresence>
       </div>
 
       <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
