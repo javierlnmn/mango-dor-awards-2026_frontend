@@ -11,7 +11,7 @@ export const VOTING_STATUS_DISPLAY: Record<VotingStatus, VotingStatusDisplay> =
     locked: {
       label: 'Próximamente',
       chipClassName: 'border-white/15 text-white/50',
-      adminActionLabel: 'Abrir votación',
+      adminActionLabel: null,
     },
     open: {
       label: 'Votación abierta',

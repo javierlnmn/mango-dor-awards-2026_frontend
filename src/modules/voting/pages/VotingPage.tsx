@@ -1,13 +1,12 @@
 import { type ReactNode, useMemo } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 
-import { cn } from '@/lib/cn';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import {
   type PointValue,
   type VotingCategory,
 } from '@/modules/voting/api/VotingApi';
-import AdminControlBar from '@/modules/voting/components/AdminControlBar';
+import AdminControlStrip from '@/modules/voting/components/AdminControlStrip';
 import CategoryHeader from '@/modules/voting/components/CategoryHeader';
 import LiveTally from '@/modules/voting/components/LiveTally';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
@@ -62,6 +61,7 @@ const VotingPage = () => {
     };
     const ballot = new Ballot(board?.user_votes ?? []);
     const isOpen = category.voting_status === 'open';
+    const isLiveCategory = category.id === liveCategoryId;
 
     const togglePoints = (nomineeId: number, points: PointValue) =>
       ballotMutation.mutate(ballot.toggle(nomineeId, points).picks);
@@ -75,6 +75,15 @@ const VotingPage = () => {
           nextCategory={categoryNavigation.nextCategory}
           onNavigate={categoryNavigation.viewCategory}
         />
+
+        {isAdmin && isLiveCategory && (
+          <AdminControlStrip
+            liveCategory={category}
+            upcomingCategory={upcomingCategory}
+            isMovingCategory={votingStatusControl.isPending}
+            onMoveCategoryForward={votingStatusControl.mutate}
+          />
+        )}
 
         {category.description && (
           <p className="mx-auto mt-6 max-w-[60ch] text-center text-base leading-relaxed text-white/60">
@@ -170,7 +179,16 @@ const VotingPage = () => {
           signalLabel="En antena"
           title="Esperando al presentador"
           description="La gala está a punto de empezar. La primera categoría aparecerá aquí en cuanto se abra la votación."
-        />
+        >
+          {isAdmin && (
+            <AdminControlStrip
+              liveCategory={null}
+              upcomingCategory={upcomingCategory}
+              isMovingCategory={votingStatusControl.isPending}
+              onMoveCategoryForward={votingStatusControl.mutate}
+            />
+          )}
+        </StandbyScreen>
         ),
       };
     }
@@ -184,12 +202,7 @@ const VotingPage = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        className={cn(
-          'mx-auto max-w-[1400px] px-4 pb-16 md:px-12',
-          isAdmin && 'pb-32'
-        )}
-      >
+      <div className="mx-auto max-w-[1400px] px-4 pb-16 md:px-12">
         <AnimatePresence mode="wait">
           {stage && (
             <motion.div key={stage.key} {...STAGE_TRANSITION}>
@@ -198,14 +211,6 @@ const VotingPage = () => {
           )}
         </AnimatePresence>
       </div>
-      {isAdmin && liveVoting?.is_voting_unlocked && (
-        <AdminControlBar
-          liveCategory={categoryNavigation.liveCategory}
-          upcomingCategory={upcomingCategory}
-          isMovingCategory={votingStatusControl.isPending}
-          onMoveCategoryForward={votingStatusControl.mutate}
-        />
-      )}
     </MotionConfig>
   );
 };
