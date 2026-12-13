@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 
 import AccessPage from '@/modules/auth/pages/AccessPage';
+import BackofficePage from '@/modules/backoffice/pages/BackofficePage';
 import HomePage from '@/modules/landing/pages/HomePage';
 import VotingPage from '@/modules/voting/pages/VotingPage';
 import Layout from '@/ui/Layout';
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/voting', element: <VotingPage /> },
       { path: '/access', element: <AccessPage /> },
+      { path: '/backoffice', element: <BackofficePage /> },
       {
         path: '*',
         element: (

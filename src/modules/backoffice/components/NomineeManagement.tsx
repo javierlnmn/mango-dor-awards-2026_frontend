@@ -1,0 +1,61 @@
+import { useState } from 'react';
+
+import ManagedItemList from '@/modules/backoffice/components/ManagedItemList';
+import NomineeEditor from '@/modules/backoffice/components/NomineeEditor';
+import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
+import { useNomineeManagement } from '@/modules/backoffice/hooks/useBackoffice';
+
+const NomineeManagement = () => {
+  const { nomineesQuery, saveMutation, deleteMutation } =
+    useNomineeManagement();
+  const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(
+    null
+  );
+  const nominees = nomineesQuery.data ?? [];
+  const selectedNominee =
+    nominees.find(nominee => nominee.id === selectedNomineeId) ?? null;
+
+  const selectNominee = (nomineeId: number | null) => {
+    saveMutation.reset();
+    setSelectedNomineeId(nomineeId);
+  };
+
+  const deleteSelectedNominee = () => {
+    if (!selectedNominee) return;
+    if (!window.confirm(`¿Eliminar "${selectedNominee.name}"?`)) return;
+    deleteMutation.mutate(selectedNominee.id, {
+      onSuccess: () => selectNominee(null),
+    });
+  };
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <ManagedItemList
+        items={nominees.map(nominee => ({
+          id: nominee.id,
+          title: nominee.name,
+          subtitle: NOMINEE_TYPE_LABELS[nominee.type],
+        }))}
+        selectedId={selectedNomineeId}
+        createLabel="Nuevo nominado"
+        onSelect={selectNominee}
+      />
+      <NomineeEditor
+        key={selectedNomineeId ?? 'new'}
+        nominee={selectedNominee}
+        personNominees={nominees.filter(nominee => nominee.type === 'person')}
+        isSaving={saveMutation.isPending}
+        saveError={saveMutation.error ?? deleteMutation.error}
+        onSave={(draft, imageFile) =>
+          saveMutation.mutate(
+            { id: selectedNomineeId, draft, imageFile },
+            { onSuccess: nominee => setSelectedNomineeId(nominee.id) }
+          )
+        }
+        onDelete={deleteSelectedNominee}
+      />
+    </div>
+  );
+};
+
+export default NomineeManagement;
