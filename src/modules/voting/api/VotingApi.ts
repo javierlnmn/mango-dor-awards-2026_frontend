@@ -8,6 +8,7 @@ export interface LiveVoting {
   voting_unlock_datetime: string | null;
   is_voting_unlocked: boolean;
   live_category_id: number | null;
+  is_gala_finished: boolean;
 }
 
 export interface NomineeImage {
