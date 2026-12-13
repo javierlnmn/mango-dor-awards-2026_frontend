@@ -11,6 +11,18 @@ export class ApiError extends Error {
     this.status = status;
     this.body = body;
   }
+
+  get messages(): string[] {
+    const collectMessages = (value: unknown): string[] => {
+      if (typeof value === 'string') return [value];
+      if (Array.isArray(value)) return value.flatMap(collectMessages);
+      if (value && typeof value === 'object') {
+        return Object.values(value).flatMap(collectMessages);
+      }
+      return [];
+    };
+    return collectMessages(this.body);
+  }
 }
 
 export class ApiClient {
@@ -51,8 +63,8 @@ export class ApiClient {
   ): Promise<ResponseData> {
     const response = await fetch(`${this.baseUrl}${path}`, {
       method,
-      headers: this.buildHeaders(),
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: this.buildHeaders(body),
+      body: body instanceof FormData ? body : JSON.stringify(body),
     });
 
     const canRefreshAccessToken =
@@ -69,10 +81,9 @@ export class ApiClient {
     return responseBody as ResponseData;
   }
 
-  private buildHeaders(): HeadersInit {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-    };
+  private buildHeaders(body: unknown): HeadersInit {
+    const headers: Record<string, string> = {};
+    if (!(body instanceof FormData)) headers['Content-Type'] = 'application/json';
     const accessToken = this.tokenStorage.accessToken;
     if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
     return headers;
