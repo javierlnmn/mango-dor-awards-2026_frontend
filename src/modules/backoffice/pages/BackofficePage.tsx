@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
 import { Navigate } from 'react-router-dom';
 
 import { cn } from '@/lib/cn';
@@ -27,23 +28,34 @@ const BackofficePage = () => {
         Gestión
       </h1>
 
-      <div className="mt-6 flex gap-2">
+      <MotionConfig reducedMotion="user">
+      <div role="tablist" className="mt-6 flex gap-6 border-b border-white/10">
         {(Object.keys(SECTION_LABELS) as BackofficeSection[]).map(section => (
           <button
             key={section}
             type="button"
+            role="tab"
+            aria-selected={section === activeSection}
             onClick={() => setActiveSection(section)}
             className={cn(
-              'font-mono-retro h-11 rounded-lg px-4 text-[11px] uppercase tracking-[0.2em] transition-colors',
+              'font-mono-retro relative pb-3 pt-2 text-[11px] uppercase tracking-[0.2em] transition-colors',
               section === activeSection
-                ? 'bg-cyan-300 text-ink'
-                : 'bg-white/5 text-white/60 hover:text-white'
+                ? 'text-cyan-100'
+                : 'text-white/45 hover:text-white'
             )}
           >
             {SECTION_LABELS[section]}
+            {section === activeSection && (
+              <motion.span
+                layoutId="backoffice-tab-underline"
+                transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                className="absolute inset-x-0 -bottom-px h-0.5 bg-cyan-300"
+              />
+            )}
           </button>
         ))}
       </div>
+      </MotionConfig>
 
       <div className="mt-8">
         {activeSection === 'categories' ? (
