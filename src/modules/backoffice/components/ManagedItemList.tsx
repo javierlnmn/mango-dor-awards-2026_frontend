@@ -1,3 +1,5 @@
+import { type ReactNode } from 'react';
+
 import { cn } from '@/lib/cn';
 import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 
@@ -9,6 +11,8 @@ export interface ManagedItem {
 
 interface ManagedItemListProps {
   title: string;
+  filters?: ReactNode;
+  emptyMessage: string;
   items: ManagedItem[];
   selectedId: number | null;
   createLabel: string;
@@ -17,6 +21,8 @@ interface ManagedItemListProps {
 
 const ManagedItemList = ({
   title,
+  filters,
+  emptyMessage,
   items,
   selectedId,
   createLabel,
@@ -28,6 +34,10 @@ const ManagedItemList = ({
       createLabel={createLabel}
       onCreate={() => onSelect(null)}
     />
+    {filters}
+    {items.length === 0 && (
+      <p className="px-3 py-3 text-sm text-white/40">{emptyMessage}</p>
+    )}
     <ul className="space-y-1">
       {items.map(item => (
         <li key={item.id}>

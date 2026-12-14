@@ -2,6 +2,10 @@ import { useState } from 'react';
 
 import ManagedItemList from '@/modules/backoffice/components/ManagedItemList';
 import NomineeEditor from '@/modules/backoffice/components/NomineeEditor';
+import ListFilters, {
+  matchesListFilters,
+  type NomineeTypeFilter,
+} from '@/modules/backoffice/components/ListFilters';
 import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { useNomineeManagement } from '@/modules/backoffice/hooks/useBackoffice';
 
@@ -11,7 +15,12 @@ const NomineeManagement = () => {
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(
     null
   );
+  const [searchText, setSearchText] = useState('');
+  const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const nominees = nomineesQuery.data ?? [];
+  const filteredNominees = nominees.filter(nominee =>
+    matchesListFilters(nominee.name, nominee.type, searchText, typeFilter)
+  );
   const selectedNominee =
     nominees.find(nominee => nominee.id === selectedNomineeId) ?? null;
 
@@ -32,7 +41,17 @@ const NomineeManagement = () => {
     <div className="grid gap-10 lg:grid-cols-[24rem_minmax(0,1fr)]">
       <ManagedItemList
         title="Nominados"
-        items={nominees.map(nominee => ({
+        filters={
+          <ListFilters
+            searchPlaceholder="Buscar nominado"
+            searchText={searchText}
+            typeFilter={typeFilter}
+            onSearchTextChange={setSearchText}
+            onTypeFilterChange={setTypeFilter}
+          />
+        }
+        emptyMessage="Ningún nominado coincide con la búsqueda."
+        items={filteredNominees.map(nominee => ({
           id: nominee.id,
           title: nominee.name,
           subtitle: NOMINEE_TYPE_LABELS[nominee.type],
