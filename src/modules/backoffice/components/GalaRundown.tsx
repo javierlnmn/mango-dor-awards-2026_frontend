@@ -1,6 +1,7 @@
 import { FiArrowDown, FiArrowUp } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
+import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 import { type VotingCategory } from '@/modules/voting/api/VotingApi';
 import { VOTING_STATUS_DISPLAY } from '@/modules/voting/config/votingStatusDisplay';
 
@@ -38,16 +39,11 @@ const GalaRundown = ({
 
   return (
     <section className="space-y-3">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-2xl uppercase text-white">Escaleta</h2>
-        <button
-          type="button"
-          onClick={() => onSelect(null)}
-          className="font-mono-retro h-11 rounded-lg bg-cyan-300 px-4 text-[11px] font-bold uppercase tracking-[0.15em] text-ink transition duration-200 hover:bg-cyan-200 active:scale-95"
-        >
-          + Nueva categoría
-        </button>
-      </div>
+      <ManagementPanelHeader
+        title="Escaleta"
+        createLabel="Nueva categoría"
+        onCreate={() => onSelect(null)}
+      />
 
       <ol className="space-y-1">
         {categories.map((category, categoryIndex) => (

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 
 export interface ManagedItem {
   id: number;
@@ -7,6 +8,7 @@ export interface ManagedItem {
 }
 
 interface ManagedItemListProps {
+  title: string;
   items: ManagedItem[];
   selectedId: number | null;
   createLabel: string;
@@ -14,24 +16,18 @@ interface ManagedItemListProps {
 }
 
 const ManagedItemList = ({
+  title,
   items,
   selectedId,
   createLabel,
   onSelect,
 }: ManagedItemListProps) => (
-  <div className="space-y-2">
-    <button
-      type="button"
-      onClick={() => onSelect(null)}
-      className={cn(
-        'font-mono-retro h-11 w-full rounded-lg border border-dashed px-4 text-left text-[11px] uppercase tracking-[0.2em] transition-colors',
-        selectedId === null
-          ? 'border-cyan-300/70 text-cyan-100'
-          : 'border-white/20 text-white/50 hover:text-white'
-      )}
-    >
-      + {createLabel}
-    </button>
+  <section className="space-y-3">
+    <ManagementPanelHeader
+      title={title}
+      createLabel={createLabel}
+      onCreate={() => onSelect(null)}
+    />
     <ul className="space-y-1">
       {items.map(item => (
         <li key={item.id}>
@@ -39,7 +35,7 @@ const ManagedItemList = ({
             type="button"
             onClick={() => onSelect(item.id)}
             className={cn(
-              'w-full rounded-lg border-l-2 px-4 py-3 text-left transition-colors',
+              'w-full rounded-lg border-l-2 px-3 py-3 text-left transition-colors',
               item.id === selectedId
                 ? 'border-l-cyan-300 bg-cyan-400/10'
                 : 'border-l-transparent hover:bg-white/5'
@@ -55,7 +51,7 @@ const ManagedItemList = ({
         </li>
       ))}
     </ul>
-  </div>
+  </section>
 );
 
 export default ManagedItemList;
