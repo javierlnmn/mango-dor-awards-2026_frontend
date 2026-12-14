@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navigate } from 'react-router-dom';
 
 import { cn } from '@/lib/cn';
@@ -55,15 +55,24 @@ const BackofficePage = () => {
           </button>
         ))}
       </div>
-      </MotionConfig>
 
-      <div className="mt-8">
-        {activeSection === 'categories' ? (
-          <CategoryManagement />
-        ) : (
-          <NomineeManagement />
-        )}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeSection}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8"
+        >
+          {activeSection === 'categories' ? (
+            <CategoryManagement />
+          ) : (
+            <NomineeManagement />
+          )}
+        </motion.div>
+      </AnimatePresence>
+      </MotionConfig>
     </div>
   );
 };
