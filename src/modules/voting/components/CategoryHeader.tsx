@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { FiChevronLeft, FiChevronRight, FiLock } from 'react-icons/fi';
+import { FiHelpCircle, FiChevronLeft, FiChevronRight, FiLock } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
 import { type VotingCategory } from '@/modules/voting/api/VotingApi';
@@ -11,6 +11,7 @@ interface CategoryHeaderProps {
   previousCategory: VotingCategory | null;
   nextCategory: VotingCategory | null;
   onNavigate: (categoryId: number) => void;
+  onOpenGuide: () => void;
 }
 
 const NAVIGATION_BUTTON_CLASS_NAME =
@@ -22,11 +23,20 @@ const CategoryHeader = ({
   previousCategory,
   nextCategory,
   onNavigate,
+  onOpenGuide,
 }: CategoryHeaderProps) => {
   const statusDisplay = VOTING_STATUS_DISPLAY[category.voting_status];
 
   return (
-    <header className="pb-5 pt-[max(1rem,env(safe-area-inset-top))]">
+    <header className="relative pb-5 pt-[max(1rem,env(safe-area-inset-top))]">
+      <button
+        type="button"
+        aria-label="Cómo funciona la gala"
+        onClick={onOpenGuide}
+        className="absolute right-0 top-[max(1rem,env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-lg text-xl text-cyan-200/70 transition-colors hover:bg-white/5 hover:text-cyan-100"
+      >
+        <FiHelpCircle />
+      </button>
       <div className="font-mono-retro flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-2 px-12 text-[10px] uppercase tracking-[0.25em] md:px-0">
             <span className="text-white/40">
               Categoría {String(position).padStart(2, '0')}

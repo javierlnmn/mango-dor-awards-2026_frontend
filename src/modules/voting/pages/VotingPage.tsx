@@ -14,10 +14,12 @@ import RevealPodium from '@/modules/voting/components/RevealPodium';
 import SignalLoader from '@/modules/voting/components/SignalLoader';
 import StandbyScreen from '@/modules/voting/components/StandbyScreen';
 import VoterAccessPrompt from '@/modules/voting/components/VoterAccessPrompt';
+import VotingGuideDialog from '@/modules/voting/components/VotingGuideDialog';
 import { useCategoryBoard } from '@/modules/voting/hooks/useCategoryBoard';
 import { useCategoryNavigation } from '@/modules/voting/hooks/useCategoryNavigation';
 import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 import { useVotingCategories } from '@/modules/voting/hooks/useVotingCategories';
+import { useVotingGuide } from '@/modules/voting/hooks/useVotingGuide';
 import { useVotingStatusControl } from '@/modules/voting/hooks/useVotingStatusControl';
 import { Ballot } from '@/modules/voting/lib/Ballot';
 import Timecode from '@/ui/Timecode';
@@ -45,6 +47,14 @@ const VotingPage = () => {
     categoryNavigation.viewedCategory?.id ?? null
   );
   const votingStatusControl = useVotingStatusControl();
+  const { isGuideOpen, openGuide, closeGuide } = useVotingGuide(
+    Boolean(
+      liveVoting?.is_voting_unlocked &&
+        !liveVoting.is_gala_finished &&
+        !isLoadingCurrentUser &&
+        boardQuery.data
+    )
+  );
   const unlockDate = useMemo(
     () => new Date(liveVoting?.voting_unlock_datetime ?? Date.now()),
     [liveVoting?.voting_unlock_datetime]
@@ -76,6 +86,7 @@ const VotingPage = () => {
           previousCategory={categoryNavigation.previousCategory}
           nextCategory={categoryNavigation.nextCategory}
           onNavigate={categoryNavigation.viewCategory}
+          onOpenGuide={openGuide}
         />
 
         {isAdmin && isLiveCategory && (
@@ -226,6 +237,7 @@ const VotingPage = () => {
           )}
         </AnimatePresence>
       </div>
+      <VotingGuideDialog isOpen={isGuideOpen} onClose={closeGuide} />
     </MotionConfig>
   );
 };
