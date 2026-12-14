@@ -388,7 +388,7 @@ body {
   box-shadow: 0 0 8px rgb(34 211 238 / 0.6);
 }
 
-.image-dialog {
+.app-dialog {
   opacity: 0;
   scale: 0.92;
   transition:
@@ -398,12 +398,12 @@ body {
     display 0.35s allow-discrete;
 }
 
-.image-dialog[open] {
+.app-dialog[open] {
   opacity: 1;
   scale: 1;
 }
 
-.image-dialog::backdrop {
+.app-dialog::backdrop {
   background-color: transparent;
   backdrop-filter: blur(0);
   transition:
@@ -413,18 +413,18 @@ body {
     display 0.35s allow-discrete;
 }
 
-.image-dialog[open]::backdrop {
+.app-dialog[open]::backdrop {
   background-color: rgb(5 2 12 / 0.85);
   backdrop-filter: blur(12px);
 }
 
 @starting-style {
-  .image-dialog[open] {
+  .app-dialog[open] {
     opacity: 0;
     scale: 0.92;
   }
 
-  .image-dialog[open]::backdrop {
+  .app-dialog[open]::backdrop {
     background-color: transparent;
     backdrop-filter: blur(0);
   }
