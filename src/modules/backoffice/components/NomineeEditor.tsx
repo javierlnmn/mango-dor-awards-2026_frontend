@@ -8,6 +8,7 @@ import FormActions from '@/modules/backoffice/components/FormActions';
 import FormField, {
   INPUT_CLASS_NAME,
 } from '@/modules/backoffice/components/FormField';
+import ImagePicker from '@/modules/backoffice/components/ImagePicker';
 import NomineeChecklist from '@/modules/backoffice/components/NomineeChecklist';
 import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import {
@@ -226,11 +227,13 @@ const NomineeEditor = ({
       )}
 
       <FormField label="Imagen principal">
-        <input
-          type="file"
-          accept="image/*"
-          onChange={event => setImageFile(event.target.files?.[0] ?? null)}
-          className="text-sm text-white/60 file:mr-3 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:py-2 file:text-white"
+        <ImagePicker
+          currentImageUrl={
+            nominee?.images.find(nomineeImage => nomineeImage.main_image)
+              ?.image ?? null
+          }
+          selectedFile={imageFile}
+          onFileChange={setImageFile}
         />
       </FormField>
 

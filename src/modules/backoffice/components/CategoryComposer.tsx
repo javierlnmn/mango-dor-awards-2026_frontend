@@ -3,6 +3,7 @@ import { FiX } from 'react-icons/fi';
 
 import { type CategoryDraft } from '@/modules/backoffice/api/BackofficeApi';
 import FormActions from '@/modules/backoffice/components/FormActions';
+import ImagePicker from '@/modules/backoffice/components/ImagePicker';
 import FormField, {
   INPUT_CLASS_NAME,
 } from '@/modules/backoffice/components/FormField';
@@ -158,11 +159,11 @@ const CategoryComposer = ({
         </FormField>
 
         <FormField label="Imagen de la categoría">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={event => setImageFile(event.target.files?.[0] ?? null)}
-            className={FILE_INPUT_CLASS_NAME}
+          <ImagePicker
+            currentImageUrl={category?.image ?? null}
+            selectedFile={imageFile}
+            disabled={!isLocked}
+            onFileChange={setImageFile}
           />
         </FormField>
 
