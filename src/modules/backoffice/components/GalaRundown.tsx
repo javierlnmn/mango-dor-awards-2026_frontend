@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react';
 import { FiArrowDown, FiArrowUp } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
@@ -7,6 +8,8 @@ import { VOTING_STATUS_DISPLAY } from '@/modules/voting/config/votingStatusDispl
 
 interface GalaRundownProps {
   categories: VotingCategory[];
+  filters: ReactNode;
+  isCategoryVisible: (category: VotingCategory) => boolean;
   selectedCategoryId: number | null;
   isReordering: boolean;
   onSelect: (categoryId: number | null) => void;
@@ -18,13 +21,19 @@ const MOVE_BUTTON_CLASS_NAME =
 
 const GalaRundown = ({
   categories,
+  filters,
+  isCategoryVisible,
   selectedCategoryId,
   isReordering,
   onSelect,
   onReorder,
 }: GalaRundownProps) => {
+  const visibleCategories = categories.filter(isCategoryVisible);
+  const isFiltering = visibleCategories.length < categories.length;
+
   const canSwap = (firstIndex: number, secondIndex: number) =>
     !isReordering &&
+    !isFiltering &&
     categories[firstIndex]?.voting_status === 'locked' &&
     categories[secondIndex]?.voting_status === 'locked';
 
@@ -44,9 +53,16 @@ const GalaRundown = ({
         createLabel="Nueva categoría"
         onCreate={() => onSelect(null)}
       />
+      {filters}
+      {visibleCategories.length === 0 && (
+        <p className="px-3 py-3 text-sm text-white/40">
+          Ninguna categoría coincide con la búsqueda.
+        </p>
+      )}
 
       <ol className="space-y-1">
-        {categories.map((category, categoryIndex) => (
+        {categories.map((category, categoryIndex) =>
+          !isCategoryVisible(category) ? null : (
           <li
             key={category.id}
             className={cn(
@@ -93,7 +109,8 @@ const GalaRundown = ({
               <FiArrowDown />
             </button>
           </li>
-        ))}
+          )
+        )}
       </ol>
     </section>
   );
