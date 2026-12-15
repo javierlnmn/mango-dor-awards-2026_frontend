@@ -71,7 +71,7 @@ const NomineeCard = ({
     >
       <div className="flex gap-4">
         <NomineeAvatar nominee={nominee} className="h-16 w-16 md:h-20 md:w-20" />
-        <h3 className="font-display min-w-0 flex-1 self-center text-xl uppercase leading-tight text-white md:text-2xl">
+        <h3 className="font-display min-w-0 flex-1 self-center text-[1.75rem] uppercase leading-tight text-white md:text-3xl">
           {nominee.name}
         </h3>
         <button
