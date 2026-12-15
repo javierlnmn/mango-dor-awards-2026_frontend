@@ -70,7 +70,7 @@ const NomineeCard = ({
       )}
     >
       <div className="flex gap-4">
-        <NomineeAvatar nominee={nominee} className="h-14 w-14" />
+        <NomineeAvatar nominee={nominee} className="h-16 w-16 md:h-20 md:w-20" />
         <h3 className="font-display min-w-0 flex-1 self-center text-xl uppercase leading-tight text-white md:text-2xl">
           {nominee.name}
         </h3>
