@@ -28,6 +28,7 @@ const NomineeManagement = () => {
 
   const selectNominee = (nomineeId: number | null) => {
     saveMutation.reset();
+    deleteMutation.reset();
     setSelectedNomineeId(nomineeId);
     setIsEditorOpen(true);
   };
