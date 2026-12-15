@@ -9,6 +9,7 @@ export interface LiveVoting {
   is_voting_unlocked: boolean;
   live_category_id: number | null;
   is_gala_finished: boolean;
+  category_count: number;
 }
 
 export interface PersonDetails {
