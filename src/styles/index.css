@@ -430,6 +430,27 @@ body {
   }
 }
 
+.app-dialog--full-screen {
+  scale: 1;
+  translate: 0 100%;
+  transition:
+    opacity 0.3s ease-out,
+    translate 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+
+.app-dialog--full-screen[open] {
+  translate: 0 0;
+}
+
+@starting-style {
+  .app-dialog--full-screen[open] {
+    scale: 1;
+    translate: 0 100%;
+  }
+}
+
 /* When the tab is backgrounded, freeze every animation so the compositor idles.
    No visible effect — the toggle only applies while the page is hidden. */
 html[data-hidden='true'] *,
