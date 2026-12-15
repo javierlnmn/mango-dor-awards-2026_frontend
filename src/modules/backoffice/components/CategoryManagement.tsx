@@ -47,7 +47,7 @@ const CategoryManagement = () => {
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[24rem_minmax(0,1fr)]">
+    <div className="grid gap-10 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[24rem_minmax(0,1fr)] xl:gap-10">
       <GalaRundown
         categories={categories}
         filters={
