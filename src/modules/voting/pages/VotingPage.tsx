@@ -8,6 +8,7 @@ import {
 } from '@/modules/voting/api/VotingApi';
 import AdminControlStrip from '@/modules/voting/components/AdminControlStrip';
 import CategoryHeader from '@/modules/voting/components/CategoryHeader';
+import CategoryIntro from '@/modules/voting/components/CategoryIntro';
 import LiveTally from '@/modules/voting/components/LiveTally';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
 import RevealPodium from '@/modules/voting/components/RevealPodium';
@@ -16,6 +17,7 @@ import StandbyScreen from '@/modules/voting/components/StandbyScreen';
 import VoterAccessPrompt from '@/modules/voting/components/VoterAccessPrompt';
 import VotingGuideDialog from '@/modules/voting/components/VotingGuideDialog';
 import { useCategoryBoard } from '@/modules/voting/hooks/useCategoryBoard';
+import { useCategoryIntro } from '@/modules/voting/hooks/useCategoryIntro';
 import { useCategoryNavigation } from '@/modules/voting/hooks/useCategoryNavigation';
 import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 import { useVotingCategories } from '@/modules/voting/hooks/useVotingCategories';
@@ -47,6 +49,11 @@ const VotingPage = () => {
     categoryNavigation.viewedCategory?.id ?? null
   );
   const votingStatusControl = useVotingStatusControl();
+  const { introCategoryId, finishIntro } = useCategoryIntro(
+    liveVoting?.live_category_id
+  );
+  const introCategory =
+    categories.find(category => category.id === introCategoryId) ?? null;
   const { isGuideOpen, openGuide, closeGuide } = useVotingGuide(
     Boolean(
       liveVoting?.is_voting_unlocked &&
@@ -238,6 +245,15 @@ const VotingPage = () => {
         </AnimatePresence>
       </div>
       <VotingGuideDialog isOpen={isGuideOpen} onClose={closeGuide} />
+      <AnimatePresence>
+        {introCategory && (
+          <CategoryIntro
+            key={introCategory.id}
+            category={introCategory}
+            onFinish={finishIntro}
+          />
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 };
