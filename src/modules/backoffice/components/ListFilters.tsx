@@ -1,9 +1,9 @@
 import { FiSearch } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
-import { INPUT_CLASS_NAME } from '@/modules/backoffice/components/FormField';
-import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
+import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { type NomineeType } from '@/modules/voting/api/VotingApi';
+import { INPUT_CLASS_NAME } from '@/modules/backoffice/components/FormFields';
 
 export type NomineeTypeFilter = NomineeType | 'all';
 
@@ -17,10 +17,7 @@ interface ListFiltersProps {
 
 const TYPE_FILTER_OPTIONS: { value: NomineeTypeFilter; label: string }[] = [
   { value: 'all', label: 'Todos' },
-  ...Object.entries(NOMINEE_TYPE_LABELS).map(([nomineeType, label]) => ({
-    value: nomineeType as NomineeType,
-    label,
-  })),
+  ...NOMINEE_TYPE_OPTIONS,
 ];
 
 const normalizeForSearch = (text: string) =>

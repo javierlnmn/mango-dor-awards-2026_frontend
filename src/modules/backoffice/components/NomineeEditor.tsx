@@ -4,19 +4,23 @@ import {
   type MomentDetailsDraft,
   type NomineeDraft,
 } from '@/modules/backoffice/api/BackofficeApi';
-import FormActions from '@/modules/backoffice/components/FormActions';
-import FormField, {
-  INPUT_CLASS_NAME,
-} from '@/modules/backoffice/components/FormField';
-import ImagePicker from '@/modules/backoffice/components/ImagePicker';
 import NomineeChecklist from '@/modules/backoffice/components/NomineeChecklist';
-import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
+import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import {
   type MomentDetails,
   type Nominee,
   type NomineeType,
   type PersonDetails,
 } from '@/modules/voting/api/VotingApi';
+import FormActions from '@/modules/backoffice/components/FormActions';
+import {
+  FormField,
+  FormTitle,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '@/modules/backoffice/components/FormFields';
+import ImagePicker from '@/modules/backoffice/components/ImagePicker';
 
 interface NomineeEditorProps {
   nominee: Nominee | null;
@@ -132,92 +136,67 @@ const NomineeEditor = ({
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      <h2 className="font-display pr-14 text-3xl uppercase text-white lg:pr-0">
-        {nominee ? nominee.name : 'Nuevo nominado'}
-      </h2>
+      <FormTitle>{nominee ? nominee.name : 'Nuevo nominado'}</FormTitle>
 
       <div className="grid gap-5 sm:grid-cols-[1fr_10rem]">
-        <FormField label="Nombre">
-          <input
-            required
-            value={draft.name}
-            onChange={event => updateDraft({ name: event.target.value })}
-            className={INPUT_CLASS_NAME}
-          />
-        </FormField>
-        <FormField label="Tipo">
-          <select
-            disabled={nominee !== null}
-            value={draft.type}
-            onChange={event => {
-              const nomineeType = event.target.value as NomineeType;
-              updateDraft({
-                type: nomineeType,
-                details: buildEmptyDetails(nomineeType),
-              });
-            }}
-            className={INPUT_CLASS_NAME}
-          >
-            {Object.entries(NOMINEE_TYPE_LABELS).map(([nomineeType, label]) => (
-              <option key={nomineeType} value={nomineeType}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </FormField>
+        <TextField
+          label="Nombre"
+          required
+          value={draft.name}
+          onChange={name => updateDraft({ name })}
+        />
+        <SelectField
+          label="Tipo"
+          disabled={nominee !== null}
+          value={draft.type}
+          options={NOMINEE_TYPE_OPTIONS}
+          onChange={nomineeType =>
+            updateDraft({
+              type: nomineeType,
+              details: buildEmptyDetails(nomineeType),
+            })
+          }
+        />
       </div>
 
-      <FormField label="Descripción">
-        <textarea
-          rows={3}
-          value={draft.description}
-          onChange={event => updateDraft({ description: event.target.value })}
-          className={INPUT_CLASS_NAME}
-        />
-      </FormField>
+      <TextAreaField
+        label="Descripción"
+        rows={3}
+        value={draft.description}
+        onChange={description => updateDraft({ description })}
+      />
 
       {personDetails && (
         <div className="grid gap-5 sm:grid-cols-2">
-          <FormField label="Edad">
-            <input
-              type="number"
-              min={0}
-              value={personDetails.age}
-              onChange={event =>
-                updateDetails({ age: Number(event.target.value) })
-              }
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
+          <TextField
+            label="Edad"
+            type="number"
+            min={0}
+            value={personDetails.age}
+            onChange={age => updateDetails({ age: Number(age) })}
+          />
           {PERSON_TEXT_FIELDS.map(field => (
-            <FormField key={field.key} label={field.label}>
-              <input
-                type={field.key === 'linkedin_profile' ? 'url' : 'text'}
-                value={personDetails[field.key]}
-                onChange={event =>
-                  updateDetails({
-                    [field.key]: event.target.value,
-                  } as Partial<PersonDetails>)
-                }
-                className={INPUT_CLASS_NAME}
-              />
-            </FormField>
+            <TextField
+              key={field.key}
+              label={field.label}
+              type={field.key === 'linkedin_profile' ? 'url' : 'text'}
+              value={personDetails[field.key]}
+              onChange={value =>
+                updateDetails({ [field.key]: value } as Partial<PersonDetails>)
+              }
+            />
           ))}
         </div>
       )}
 
       {momentDetails && (
         <>
-          <FormField label="Fecha">
-            <input
-              type="date"
-              value={momentDetails.happened_on}
-              onChange={event =>
-                updateDetails({ happened_on: event.target.value })
-              }
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
+          <TextField
+            label="Fecha"
+            type="date"
+            value={momentDetails.happened_on}
+            onChange={happenedOn => updateDetails({ happened_on: happenedOn })}
+          />
           <div className="space-y-2">
             <p className="font-mono-retro text-[10px] uppercase tracking-[0.2em] text-cyan-300/70">
               Personas implicadas

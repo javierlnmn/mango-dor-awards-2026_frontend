@@ -2,12 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 
 import { type CategoryDraft } from '@/modules/backoffice/api/BackofficeApi';
-import FormActions from '@/modules/backoffice/components/FormActions';
-import ImagePicker from '@/modules/backoffice/components/ImagePicker';
-import FormField, {
-  INPUT_CLASS_NAME,
-} from '@/modules/backoffice/components/FormField';
-import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
+import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { type NewNominee } from '@/modules/backoffice/hooks/useBackoffice';
 import {
   type Nominee,
@@ -15,6 +10,16 @@ import {
   type VotingCategory,
 } from '@/modules/voting/api/VotingApi';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
+import FormActions from '@/modules/backoffice/components/FormActions';
+import {
+  FormField,
+  FormTitle,
+  INPUT_CLASS_NAME,
+  SelectField,
+  TextAreaField,
+  TextField,
+} from '@/modules/backoffice/components/FormFields';
+import ImagePicker from '@/modules/backoffice/components/ImagePicker';
 
 interface CategoryComposerProps {
   category: VotingCategory | null;
@@ -103,9 +108,7 @@ const CategoryComposer = ({
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <h2 className="font-display pr-14 text-3xl uppercase text-white md:text-4xl lg:pr-0">
-        {category ? category.name : 'Nueva categoría'}
-      </h2>
+      <FormTitle>{category ? category.name : 'Nueva categoría'}</FormTitle>
       {!isLocked && (
         <p className="text-sm text-fuchsia-200">
           Esta categoría ya se ha emitido. Solo se pueden editar las categorías
@@ -115,52 +118,33 @@ const CategoryComposer = ({
 
       <fieldset disabled={!isLocked} className="space-y-6">
         <div className="grid gap-5 sm:grid-cols-[1fr_6rem_10rem]">
-          <FormField label="Nombre">
-            <input
-              required
-              value={draft.name}
-              onChange={event => updateDraft({ name: event.target.value })}
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
-          <FormField label="Código">
-            <input
-              required
-              maxLength={3}
-              value={draft.code}
-              onChange={event =>
-                updateDraft({ code: event.target.value.toUpperCase() })
-              }
-              className={INPUT_CLASS_NAME}
-            />
-          </FormField>
-          <FormField label="Tipo">
-            <select
-              value={draft.nominee_type}
-              onChange={event =>
-                changeNomineeType(event.target.value as NomineeType)
-              }
-              className={INPUT_CLASS_NAME}
-            >
-              {Object.entries(NOMINEE_TYPE_LABELS).map(
-                ([nomineeType, label]) => (
-                  <option key={nomineeType} value={nomineeType}>
-                    {label}
-                  </option>
-                )
-              )}
-            </select>
-          </FormField>
+          <TextField
+            label="Nombre"
+            required
+            value={draft.name}
+            onChange={name => updateDraft({ name })}
+          />
+          <TextField
+            label="Código"
+            required
+            maxLength={3}
+            value={draft.code}
+            onChange={code => updateDraft({ code: code.toUpperCase() })}
+          />
+          <SelectField
+            label="Tipo"
+            value={draft.nominee_type}
+            options={NOMINEE_TYPE_OPTIONS}
+            onChange={changeNomineeType}
+          />
         </div>
 
-        <FormField label="Descripción">
-          <textarea
-            rows={2}
-            value={draft.description}
-            onChange={event => updateDraft({ description: event.target.value })}
-            className={INPUT_CLASS_NAME}
-          />
-        </FormField>
+        <TextAreaField
+          label="Descripción"
+          rows={2}
+          value={draft.description}
+          onChange={description => updateDraft({ description })}
+        />
 
         <FormField label="Imagen de la categoría">
           <ImagePicker
