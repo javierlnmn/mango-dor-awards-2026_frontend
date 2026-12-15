@@ -25,7 +25,7 @@ export const PROGRAM_GUIDE: GuideTopic[] = [
   {
     icon: FaListUl,
     label: 'Categorías',
-    title: 'Ocho categorías, cero piedad',
+    title: 'Categorías sin piedad',
     body: 'Cada categoría reconoce un tipo de comportamiento inconfundible: el meme del año, el drama que nadie pidió, el look que rompió internet. Si existe, probablemente ya tiene su propio premio.',
   },
   {
@@ -101,7 +101,6 @@ export interface HeroStat {
 }
 
 export const CHYRON_MESSAGES = [
-  'Ocho categorías',
   'Votación en directo',
   'Categorías secretas hasta la gala',
   'Sin jurados',
@@ -125,7 +124,6 @@ export const LIVE_CHYRON_MESSAGES = [
 ];
 
 export const HERO_STATS: HeroStat[] = [
-  { value: '08', label: 'Categorías' },
   { value: '∞', label: 'Egos en juego' },
   { value: '01', label: 'Noche decisiva' },
 ];

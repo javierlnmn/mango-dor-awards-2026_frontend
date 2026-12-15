@@ -32,11 +32,16 @@ const HomePage = () => {
   );
   const isGalaLive = liveVoting?.is_voting_unlocked ?? false;
   const isGalaFinished = liveVoting?.is_gala_finished ?? false;
+  const categoryCountMessage = liveVoting
+    ? `${liveVoting.category_count} ${liveVoting.category_count === 1 ? 'categoría' : 'categorías'}`
+    : null;
   const chyronMessages = isGalaFinished
     ? FINISHED_CHYRON_MESSAGES
     : isGalaLive
       ? LIVE_CHYRON_MESSAGES
-      : CHYRON_MESSAGES;
+      : categoryCountMessage
+        ? [categoryCountMessage, ...CHYRON_MESSAGES]
+        : CHYRON_MESSAGES;
   const playButtonLabel = isGalaFinished
     ? 'Ver los resultados'
     : isGalaLive

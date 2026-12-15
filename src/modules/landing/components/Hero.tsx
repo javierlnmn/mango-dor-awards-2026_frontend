@@ -3,6 +3,7 @@ import { useRef } from 'react';
 
 import BroadcastHud from '@/modules/landing/components/BroadcastHud';
 import { HERO_STATS } from '@/modules/landing/config/content';
+import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 import { staggeredLineVariants } from '@/lib/motion';
 
 const Hero = () => {
@@ -14,6 +15,13 @@ const Hero = () => {
   const titleScale = useTransform(scrollYProgress, [0, 1], [1, 1.7]);
   const titleOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const { data: liveVoting } = useLiveVoting();
+  const categoryStat = {
+    value: liveVoting
+      ? String(liveVoting.category_count).padStart(2, '0')
+      : '--',
+    label: 'Categorías',
+  };
 
   return (
     <section
@@ -81,7 +89,7 @@ const Hero = () => {
         className="flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-6"
       >
         <div className="flex items-stretch gap-6 md:gap-10">
-          {HERO_STATS.map((stat) => (
+          {[categoryStat, ...HERO_STATS].map((stat) => (
             <div key={stat.label} className="flex flex-col">
               <span className="font-brutal text-3xl font-black leading-none text-cyan-200 md:text-4xl">
                 {stat.value}
