@@ -3,6 +3,7 @@ import { FiHelpCircle, FiChevronLeft, FiChevronRight, FiLock } from 'react-icons
 
 import { cn } from '@/lib/cn';
 import { type VotingCategory } from '@/modules/voting/api/VotingApi';
+import CategoryMonitor from '@/modules/voting/components/CategoryMonitor';
 import { VOTING_STATUS_DISPLAY } from '@/modules/voting/config/votingStatusDisplay';
 
 interface CategoryHeaderProps {
@@ -37,6 +38,14 @@ const CategoryHeader = ({
       >
         <FiHelpCircle />
       </button>
+      {category.thumbnail && (
+        <div className="mb-4">
+          <CategoryMonitor
+            category={category}
+            thumbnailUrl={category.thumbnail}
+          />
+        </div>
+      )}
       <div className="font-mono-retro flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-2 px-12 text-[10px] uppercase tracking-[0.25em] md:px-0">
             <span className="text-white/40">
               Categoría {String(position).padStart(2, '0')}
