@@ -10,7 +10,10 @@ interface NomineeAvatarProps {
 }
 
 const AVATAR_CLASS_NAME =
-  'relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[radial-gradient(circle_at_30%_20%,rgba(139,92,246,0.35),rgba(5,2,12,0.9)_70%)]';
+  'relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg';
+
+const FALLBACK_BACKGROUND_CLASS_NAME =
+  'bg-[radial-gradient(circle_at_30%_20%,rgba(139,92,246,0.35),rgba(5,2,12,0.9)_70%)]';
 
 const getInitials = (name: string) =>
   name
@@ -23,7 +26,13 @@ const NomineeAvatar = ({ nominee, className }: NomineeAvatarProps) => {
   const [isImageOpen, setIsImageOpen] = useState(false);
   if (!nominee.image || !nominee.thumbnail) {
     return (
-      <div className={cn(AVATAR_CLASS_NAME, className)}>
+      <div
+        className={cn(
+          AVATAR_CLASS_NAME,
+          FALLBACK_BACKGROUND_CLASS_NAME,
+          className
+        )}
+      >
         <span className="text-stroke-cyan font-brutal text-2xl font-black uppercase">
           {getInitials(nominee.name)}
         </span>
