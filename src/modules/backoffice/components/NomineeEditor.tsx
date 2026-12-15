@@ -127,7 +127,7 @@ const NomineeEditor = ({
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      <h2 className="font-display text-3xl uppercase text-white">
+      <h2 className="font-display pr-14 text-3xl uppercase text-white lg:pr-0">
         {nominee ? nominee.name : 'Nuevo nominado'}
       </h2>
 

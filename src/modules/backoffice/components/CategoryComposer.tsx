@@ -99,7 +99,7 @@ const CategoryComposer = ({
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <h2 className="font-display text-3xl uppercase text-white md:text-4xl">
+      <h2 className="font-display pr-14 text-3xl uppercase text-white md:text-4xl lg:pr-0">
         {category ? category.name : 'Nueva categoría'}
       </h2>
       {!isLocked && (

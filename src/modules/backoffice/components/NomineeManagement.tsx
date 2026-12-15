@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import ManagedItemList from '@/modules/backoffice/components/ManagedItemList';
+import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 import NomineeEditor from '@/modules/backoffice/components/NomineeEditor';
 import ListFilters, {
   matchesListFilters,
@@ -15,6 +16,7 @@ const NomineeManagement = () => {
   const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(
     null
   );
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const nominees = nomineesQuery.data ?? [];
@@ -27,13 +29,19 @@ const NomineeManagement = () => {
   const selectNominee = (nomineeId: number | null) => {
     saveMutation.reset();
     setSelectedNomineeId(nomineeId);
+    setIsEditorOpen(true);
   };
+
+  const closeEditor = () => setIsEditorOpen(false);
 
   const deleteSelectedNominee = () => {
     if (!selectedNominee) return;
     if (!window.confirm(`¿Eliminar "${selectedNominee.name}"?`)) return;
     deleteMutation.mutate(selectedNominee.id, {
-      onSuccess: () => selectNominee(null),
+      onSuccess: () => {
+        setSelectedNomineeId(null);
+        closeEditor();
+      },
     });
   };
 
@@ -60,20 +68,31 @@ const NomineeManagement = () => {
         createLabel="Nuevo nominado"
         onSelect={selectNominee}
       />
-      <NomineeEditor
-        key={selectedNomineeId ?? 'new'}
-        nominee={selectedNominee}
-        personNominees={nominees.filter(nominee => nominee.type === 'person')}
-        isSaving={saveMutation.isPending}
-        saveError={saveMutation.error ?? deleteMutation.error}
-        onSave={(draft, imageFile) =>
-          saveMutation.mutate(
-            { id: selectedNomineeId, draft, imageFile },
-            { onSuccess: nominee => setSelectedNomineeId(nominee.id) }
-          )
-        }
-        onDelete={deleteSelectedNominee}
-      />
+      <EditorPanel
+        label={selectedNominee?.name ?? 'Nuevo nominado'}
+        isOpen={isEditorOpen}
+        onClose={closeEditor}
+      >
+        <NomineeEditor
+          key={selectedNomineeId ?? 'new'}
+          nominee={selectedNominee}
+          personNominees={nominees.filter(nominee => nominee.type === 'person')}
+          isSaving={saveMutation.isPending}
+          saveError={saveMutation.error ?? deleteMutation.error}
+          onSave={(draft, imageFile) =>
+            saveMutation.mutate(
+              { id: selectedNomineeId, draft, imageFile },
+              {
+                onSuccess: nominee => {
+                  setSelectedNomineeId(nominee.id);
+                  closeEditor();
+                },
+              }
+            )
+          }
+          onDelete={deleteSelectedNominee}
+        />
+      </EditorPanel>
     </div>
   );
 };

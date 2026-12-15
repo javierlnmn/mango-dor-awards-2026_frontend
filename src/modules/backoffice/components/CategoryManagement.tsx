@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import CategoryComposer from '@/modules/backoffice/components/CategoryComposer';
+import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 import GalaRundown from '@/modules/backoffice/components/GalaRundown';
 import ListFilters, {
   matchesListFilters,
@@ -18,6 +19,7 @@ const CategoryManagement = () => {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     null
   );
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const categories = categoriesQuery.data ?? [];
@@ -28,13 +30,19 @@ const CategoryManagement = () => {
     saveMutation.reset();
     deleteMutation.reset();
     setSelectedCategoryId(categoryId);
+    setIsEditorOpen(true);
   };
+
+  const closeEditor = () => setIsEditorOpen(false);
 
   const deleteSelectedCategory = () => {
     if (!selectedCategory) return;
     if (!window.confirm(`¿Eliminar "${selectedCategory.name}"?`)) return;
     deleteMutation.mutate(selectedCategory.id, {
-      onSuccess: () => selectCategory(null),
+      onSuccess: () => {
+        setSelectedCategoryId(null);
+        closeEditor();
+      },
     });
   };
 
@@ -64,20 +72,31 @@ const CategoryManagement = () => {
         onSelect={selectCategory}
         onReorder={categoryIds => reorderMutation.mutate(categoryIds)}
       />
-      <CategoryComposer
-        key={selectedCategoryId ?? 'new'}
-        category={selectedCategory}
-        nominees={nomineesQuery.data ?? []}
-        isSaving={saveMutation.isPending}
-        saveError={saveMutation.error ?? deleteMutation.error}
-        onSave={(draft, imageFile, newNominees) =>
-          saveMutation.mutate(
-            { id: selectedCategoryId, draft, imageFile, newNominees },
-            { onSuccess: category => setSelectedCategoryId(category.id) }
-          )
-        }
-        onDelete={deleteSelectedCategory}
-      />
+      <EditorPanel
+        label={selectedCategory?.name ?? 'Nueva categoría'}
+        isOpen={isEditorOpen}
+        onClose={closeEditor}
+      >
+        <CategoryComposer
+          key={selectedCategoryId ?? 'new'}
+          category={selectedCategory}
+          nominees={nomineesQuery.data ?? []}
+          isSaving={saveMutation.isPending}
+          saveError={saveMutation.error ?? deleteMutation.error}
+          onSave={(draft, imageFile, newNominees) =>
+            saveMutation.mutate(
+              { id: selectedCategoryId, draft, imageFile, newNominees },
+              {
+                onSuccess: category => {
+                  setSelectedCategoryId(category.id);
+                  closeEditor();
+                },
+              }
+            )
+          }
+          onDelete={deleteSelectedCategory}
+        />
+      </EditorPanel>
     </div>
   );
 };
