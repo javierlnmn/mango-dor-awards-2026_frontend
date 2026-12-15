@@ -53,7 +53,7 @@ const NomineeAvatar = ({ nominee, className }: NomineeAvatarProps) => {
           className
         )}
       >
-        <img src={nominee.thumbnail} alt="" className="h-full w-full object-cover" />
+        <img src={nominee.thumbnail} alt="" className="h-full w-full object-contain" />
         <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-30" />
       </button>
       <ImageDialog
