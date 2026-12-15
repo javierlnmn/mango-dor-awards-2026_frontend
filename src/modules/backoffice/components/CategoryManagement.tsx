@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import CategoryComposer from '@/modules/backoffice/components/CategoryComposer';
-import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 import GalaRundown from '@/modules/backoffice/components/GalaRundown';
 import ListFilters, {
   matchesListFilters,
@@ -11,40 +10,28 @@ import {
   useCategoryManagement,
   useNomineeManagement,
 } from '@/modules/backoffice/hooks/useBackoffice';
+import { useManagedSelection } from '@/modules/backoffice/hooks/useManagedSelection';
 import ConfirmDialog from '@/ui/ConfirmDialog';
+import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 
 const CategoryManagement = () => {
   const { categoriesQuery, saveMutation, deleteMutation, reorderMutation } =
     useCategoryManagement();
   const { nomineesQuery } = useNomineeManagement();
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
-    null
-  );
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
-  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const categories = categoriesQuery.data ?? [];
-  const selectedCategory =
-    categories.find(category => category.id === selectedCategoryId) ?? null;
-
-  const selectCategory = (categoryId: number | null) => {
-    saveMutation.reset();
-    deleteMutation.reset();
-    setSelectedCategoryId(categoryId);
-    setIsEditorOpen(true);
-  };
-
-  const closeEditor = () => setIsEditorOpen(false);
+  const selection = useManagedSelection(categories, [
+    saveMutation,
+    deleteMutation,
+  ]);
+  const selectedCategory = selection.selectedItem;
 
   const deleteSelectedCategory = () => {
-    setIsDeleteConfirmOpen(false);
+    selection.closeDeleteConfirm();
     if (!selectedCategory) return;
     deleteMutation.mutate(selectedCategory.id, {
-      onSuccess: () => {
-        setSelectedCategoryId(null);
-        closeEditor();
-      },
+      onSuccess: selection.clearSelection,
     });
   };
 
@@ -69,44 +56,43 @@ const CategoryManagement = () => {
             typeFilter
           )
         }
-        selectedCategoryId={selectedCategoryId}
+        selectedCategoryId={selection.selectedId}
         isReordering={reorderMutation.isPending}
-        onSelect={selectCategory}
+        onSelect={selection.select}
         onReorder={categoryIds => reorderMutation.mutate(categoryIds)}
       />
       <EditorPanel
         label={selectedCategory?.name ?? 'Nueva categoría'}
-        isOpen={isEditorOpen}
-        onClose={closeEditor}
+        isOpen={selection.isEditorOpen}
+        onClose={selection.closeEditor}
       >
         <CategoryComposer
-          key={selectedCategoryId ?? 'new'}
+          key={selection.selectedId ?? 'new'}
           category={selectedCategory}
           nominees={nomineesQuery.data ?? []}
           isSaving={saveMutation.isPending}
           saveError={saveMutation.error ?? deleteMutation.error}
           onSave={(draft, imageFile, newNominees, onSaved) =>
             saveMutation.mutate(
-              { id: selectedCategoryId, draft, imageFile, newNominees },
+              { id: selection.selectedId, draft, imageFile, newNominees },
               {
                 onSuccess: category => {
-                  setSelectedCategoryId(category.id);
                   onSaved();
-                  closeEditor();
+                  selection.showSavedItem(category.id);
                 },
               }
             )
           }
-          onDelete={() => setIsDeleteConfirmOpen(true)}
+          onDelete={selection.openDeleteConfirm}
         />
       </EditorPanel>
       <ConfirmDialog
         title={`¿Eliminar ${selectedCategory?.name ?? ''}?`}
         message="Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
-        isOpen={isDeleteConfirmOpen}
+        isOpen={selection.isDeleteConfirmOpen}
         onConfirm={deleteSelectedCategory}
-        onCancel={() => setIsDeleteConfirmOpen(false)}
+        onCancel={selection.closeDeleteConfirm}
       />
     </div>
   );

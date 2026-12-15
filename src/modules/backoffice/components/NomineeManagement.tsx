@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import ManagedItemList from '@/modules/backoffice/components/ManagedItemList';
-import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 import NomineeEditor from '@/modules/backoffice/components/NomineeEditor';
 import ListFilters, {
   matchesListFilters,
@@ -9,42 +8,30 @@ import ListFilters, {
 } from '@/modules/backoffice/components/ListFilters';
 import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { useNomineeManagement } from '@/modules/backoffice/hooks/useBackoffice';
+import { useManagedSelection } from '@/modules/backoffice/hooks/useManagedSelection';
 import ConfirmDialog from '@/ui/ConfirmDialog';
+import EditorPanel from '@/modules/backoffice/components/EditorPanel';
 
 const NomineeManagement = () => {
   const { nomineesQuery, saveMutation, deleteMutation } =
     useNomineeManagement();
-  const [selectedNomineeId, setSelectedNomineeId] = useState<number | null>(
-    null
-  );
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
-  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const nominees = nomineesQuery.data ?? [];
   const filteredNominees = nominees.filter(nominee =>
     matchesListFilters(nominee.name, nominee.type, searchText, typeFilter)
   );
-  const selectedNominee =
-    nominees.find(nominee => nominee.id === selectedNomineeId) ?? null;
-
-  const selectNominee = (nomineeId: number | null) => {
-    saveMutation.reset();
-    deleteMutation.reset();
-    setSelectedNomineeId(nomineeId);
-    setIsEditorOpen(true);
-  };
-
-  const closeEditor = () => setIsEditorOpen(false);
+  const selection = useManagedSelection(nominees, [
+    saveMutation,
+    deleteMutation,
+  ]);
+  const selectedNominee = selection.selectedItem;
 
   const deleteSelectedNominee = () => {
-    setIsDeleteConfirmOpen(false);
+    selection.closeDeleteConfirm();
     if (!selectedNominee) return;
     deleteMutation.mutate(selectedNominee.id, {
-      onSuccess: () => {
-        setSelectedNomineeId(null);
-        closeEditor();
-      },
+      onSuccess: selection.clearSelection,
     });
   };
 
@@ -67,43 +54,42 @@ const NomineeManagement = () => {
           title: nominee.name,
           subtitle: NOMINEE_TYPE_LABELS[nominee.type],
         }))}
-        selectedId={selectedNomineeId}
+        selectedId={selection.selectedId}
         createLabel="Nuevo nominado"
-        onSelect={selectNominee}
+        onSelect={selection.select}
       />
       <EditorPanel
         label={selectedNominee?.name ?? 'Nuevo nominado'}
-        isOpen={isEditorOpen}
-        onClose={closeEditor}
+        isOpen={selection.isEditorOpen}
+        onClose={selection.closeEditor}
       >
         <NomineeEditor
-          key={selectedNomineeId ?? 'new'}
+          key={selection.selectedId ?? 'new'}
           nominee={selectedNominee}
           personNominees={nominees.filter(nominee => nominee.type === 'person')}
           isSaving={saveMutation.isPending}
           saveError={saveMutation.error ?? deleteMutation.error}
           onSave={(draft, imageFile, onSaved) =>
             saveMutation.mutate(
-              { id: selectedNomineeId, draft, imageFile },
+              { id: selection.selectedId, draft, imageFile },
               {
                 onSuccess: nominee => {
-                  setSelectedNomineeId(nominee.id);
                   onSaved();
-                  closeEditor();
+                  selection.showSavedItem(nominee.id);
                 },
               }
             )
           }
-          onDelete={() => setIsDeleteConfirmOpen(true)}
+          onDelete={selection.openDeleteConfirm}
         />
       </EditorPanel>
       <ConfirmDialog
         title={`¿Eliminar ${selectedNominee?.name ?? ''}?`}
         message="Esta acción no se puede deshacer."
         confirmLabel="Eliminar"
-        isOpen={isDeleteConfirmOpen}
+        isOpen={selection.isDeleteConfirmOpen}
         onConfirm={deleteSelectedNominee}
-        onCancel={() => setIsDeleteConfirmOpen(false)}
+        onCancel={selection.closeDeleteConfirm}
       />
     </div>
   );
