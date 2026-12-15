@@ -11,6 +11,7 @@ import {
   useCategoryManagement,
   useNomineeManagement,
 } from '@/modules/backoffice/hooks/useBackoffice';
+import ConfirmDialog from '@/ui/ConfirmDialog';
 
 const CategoryManagement = () => {
   const { categoriesQuery, saveMutation, deleteMutation, reorderMutation } =
@@ -20,6 +21,7 @@ const CategoryManagement = () => {
     null
   );
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const categories = categoriesQuery.data ?? [];
@@ -36,8 +38,8 @@ const CategoryManagement = () => {
   const closeEditor = () => setIsEditorOpen(false);
 
   const deleteSelectedCategory = () => {
+    setIsDeleteConfirmOpen(false);
     if (!selectedCategory) return;
-    if (!window.confirm(`¿Eliminar "${selectedCategory.name}"?`)) return;
     deleteMutation.mutate(selectedCategory.id, {
       onSuccess: () => {
         setSelectedCategoryId(null);
@@ -95,9 +97,17 @@ const CategoryManagement = () => {
               }
             )
           }
-          onDelete={deleteSelectedCategory}
+          onDelete={() => setIsDeleteConfirmOpen(true)}
         />
       </EditorPanel>
+      <ConfirmDialog
+        title={`¿Eliminar ${selectedCategory?.name ?? ''}?`}
+        message="Esta acción no se puede deshacer."
+        confirmLabel="Eliminar"
+        isOpen={isDeleteConfirmOpen}
+        onConfirm={deleteSelectedCategory}
+        onCancel={() => setIsDeleteConfirmOpen(false)}
+      />
     </div>
   );
 };

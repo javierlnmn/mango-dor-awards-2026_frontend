@@ -9,6 +9,7 @@ import ListFilters, {
 } from '@/modules/backoffice/components/ListFilters';
 import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { useNomineeManagement } from '@/modules/backoffice/hooks/useBackoffice';
+import ConfirmDialog from '@/ui/ConfirmDialog';
 
 const NomineeManagement = () => {
   const { nomineesQuery, saveMutation, deleteMutation } =
@@ -17,6 +18,7 @@ const NomineeManagement = () => {
     null
   );
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [typeFilter, setTypeFilter] = useState<NomineeTypeFilter>('all');
   const nominees = nomineesQuery.data ?? [];
@@ -36,8 +38,8 @@ const NomineeManagement = () => {
   const closeEditor = () => setIsEditorOpen(false);
 
   const deleteSelectedNominee = () => {
+    setIsDeleteConfirmOpen(false);
     if (!selectedNominee) return;
-    if (!window.confirm(`¿Eliminar "${selectedNominee.name}"?`)) return;
     deleteMutation.mutate(selectedNominee.id, {
       onSuccess: () => {
         setSelectedNomineeId(null);
@@ -92,9 +94,17 @@ const NomineeManagement = () => {
               }
             )
           }
-          onDelete={deleteSelectedNominee}
+          onDelete={() => setIsDeleteConfirmOpen(true)}
         />
       </EditorPanel>
+      <ConfirmDialog
+        title={`¿Eliminar ${selectedNominee?.name ?? ''}?`}
+        message="Esta acción no se puede deshacer."
+        confirmLabel="Eliminar"
+        isOpen={isDeleteConfirmOpen}
+        onConfirm={deleteSelectedNominee}
+        onCancel={() => setIsDeleteConfirmOpen(false)}
+      />
     </div>
   );
 };
