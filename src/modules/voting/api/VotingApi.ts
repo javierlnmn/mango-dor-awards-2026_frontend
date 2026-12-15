@@ -49,6 +49,7 @@ export interface VotingCategory {
   slug: string;
   description: string | null;
   image: string | null;
+  thumbnail: string | null;
   nominee_type: NomineeType;
   voting_status: VotingStatus;
   display_order: number;

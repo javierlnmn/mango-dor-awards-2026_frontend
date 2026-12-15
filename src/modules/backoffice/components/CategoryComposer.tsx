@@ -160,7 +160,7 @@ const CategoryComposer = ({
 
         <FormField label="Imagen de la categoría">
           <ImagePicker
-            currentImageUrl={category?.image ?? null}
+            currentImageUrl={category?.thumbnail ?? null}
             selectedFile={imageFile}
             disabled={!isLocked}
             onFileChange={setImageFile}
