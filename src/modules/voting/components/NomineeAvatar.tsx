@@ -21,10 +21,7 @@ const getInitials = (name: string) =>
 
 const NomineeAvatar = ({ nominee, className }: NomineeAvatarProps) => {
   const [isImageOpen, setIsImageOpen] = useState(false);
-  const mainImage =
-    nominee.images.find(image => image.main_image) ?? nominee.images[0];
-
-  if (!mainImage) {
+  if (!nominee.image || !nominee.thumbnail) {
     return (
       <div className={cn(AVATAR_CLASS_NAME, className)}>
         <span className="text-stroke-cyan font-brutal text-2xl font-black uppercase">
@@ -47,11 +44,11 @@ const NomineeAvatar = ({ nominee, className }: NomineeAvatarProps) => {
           className
         )}
       >
-        <img src={mainImage.image} alt="" className="h-full w-full object-cover" />
+        <img src={nominee.thumbnail} alt="" className="h-full w-full object-cover" />
         <div className="crt-scanlines pointer-events-none absolute inset-0 opacity-30" />
       </button>
       <ImageDialog
-        imageUrl={mainImage.image}
+        imageUrl={nominee.image}
         description={nominee.name}
         isOpen={isImageOpen}
         onClose={() => setIsImageOpen(false)}

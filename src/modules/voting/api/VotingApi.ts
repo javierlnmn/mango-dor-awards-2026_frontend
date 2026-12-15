@@ -11,12 +11,6 @@ export interface LiveVoting {
   is_gala_finished: boolean;
 }
 
-export interface NomineeImage {
-  id: number;
-  image: string;
-  main_image: boolean;
-}
-
 export interface PersonDetails {
   age: number;
   gender: string;
@@ -38,7 +32,8 @@ export interface Nominee {
   type: NomineeType;
   name: string;
   description: string | null;
-  images: NomineeImage[];
+  image: string | null;
+  thumbnail: string | null;
   details: PersonDetails | MomentDetails | null;
 }
 

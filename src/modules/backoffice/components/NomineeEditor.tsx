@@ -228,10 +228,7 @@ const NomineeEditor = ({
 
       <FormField label="Imagen principal">
         <ImagePicker
-          currentImageUrl={
-            nominee?.images.find(nomineeImage => nomineeImage.main_image)
-              ?.image ?? null
-          }
+          currentImageUrl={nominee?.thumbnail ?? null}
           selectedFile={imageFile}
           onFileChange={setImageFile}
         />
