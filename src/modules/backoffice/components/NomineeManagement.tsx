@@ -80,12 +80,13 @@ const NomineeManagement = () => {
           personNominees={nominees.filter(nominee => nominee.type === 'person')}
           isSaving={saveMutation.isPending}
           saveError={saveMutation.error ?? deleteMutation.error}
-          onSave={(draft, imageFile) =>
+          onSave={(draft, imageFile, onSaved) =>
             saveMutation.mutate(
               { id: selectedNomineeId, draft, imageFile },
               {
                 onSuccess: nominee => {
                   setSelectedNomineeId(nominee.id);
+                  onSaved();
                   closeEditor();
                 },
               }

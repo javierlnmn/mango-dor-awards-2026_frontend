@@ -23,7 +23,11 @@ interface NomineeEditorProps {
   personNominees: Nominee[];
   isSaving: boolean;
   saveError: Error | null;
-  onSave: (draft: NomineeDraft, imageFile: File | null) => void;
+  onSave: (
+    draft: NomineeDraft,
+    imageFile: File | null,
+    onSaved: () => void
+  ) => void;
   onDelete: () => void;
 }
 
@@ -121,7 +125,8 @@ const NomineeEditor = ({
     event.preventDefault();
     onSave(
       { ...draft, details: hasEmptyDetails(draft) ? null : draft.details },
-      imageFile
+      imageFile,
+      () => setImageFile(null)
     );
   };
 

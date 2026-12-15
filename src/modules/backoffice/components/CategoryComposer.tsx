@@ -24,7 +24,8 @@ interface CategoryComposerProps {
   onSave: (
     draft: CategoryDraft,
     imageFile: File | null,
-    newNominees: NewNominee[]
+    newNominees: NewNominee[],
+    onSaved: () => void
   ) => void;
   onDelete: () => void;
 }
@@ -94,7 +95,10 @@ const CategoryComposer = ({
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    onSave(draft, imageFile, newNominees);
+    onSave(draft, imageFile, newNominees, () => {
+      setImageFile(null);
+      setNewNominees([]);
+    });
   };
 
   return (

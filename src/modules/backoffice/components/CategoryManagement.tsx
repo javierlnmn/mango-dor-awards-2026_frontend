@@ -83,12 +83,13 @@ const CategoryManagement = () => {
           nominees={nomineesQuery.data ?? []}
           isSaving={saveMutation.isPending}
           saveError={saveMutation.error ?? deleteMutation.error}
-          onSave={(draft, imageFile, newNominees) =>
+          onSave={(draft, imageFile, newNominees, onSaved) =>
             saveMutation.mutate(
               { id: selectedCategoryId, draft, imageFile, newNominees },
               {
                 onSuccess: category => {
                   setSelectedCategoryId(category.id);
+                  onSaved();
                   closeEditor();
                 },
               }
