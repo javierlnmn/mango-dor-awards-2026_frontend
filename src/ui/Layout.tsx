@@ -11,7 +11,7 @@ const Layout = ({ children }: LayoutProps) => (
   <div className="viewfinder relative min-h-screen w-full overflow-x-hidden text-white">
     <Background />
     <Sidebar />
-    <main className="relative md:pl-64">{children}</main>
+    <main className="relative md:pl-56 xl:pl-64">{children}</main>
   </div>
 );
 

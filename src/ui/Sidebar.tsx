@@ -153,7 +153,7 @@ const Sidebar = () => {
         <FiMenu className="text-xl" />
       </button>
 
-      <aside className="glass fixed left-0 top-0 z-40 hidden h-screen w-64 border-0 md:block">
+      <aside className="glass fixed left-0 top-0 z-40 hidden h-screen w-56 border-0 md:block xl:w-64">
         <RightEdge />
         <NavContent activePath={activePath} onNavigate={() => {}} />
       </aside>
