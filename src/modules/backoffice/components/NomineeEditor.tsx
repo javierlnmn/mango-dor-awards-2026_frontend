@@ -12,15 +12,15 @@ import {
   type NomineeType,
   type PersonDetails,
 } from '@/modules/voting/api/VotingApi';
-import FormActions from '@/modules/backoffice/components/FormActions';
+import FormActions from '@/ui/FormActions';
 import {
   FormField,
   FormTitle,
   SelectField,
   TextAreaField,
   TextField,
-} from '@/modules/backoffice/components/FormFields';
-import ImagePicker from '@/modules/backoffice/components/ImagePicker';
+} from '@/ui/FormFields';
+import ImagePicker from '@/ui/ImagePicker';
 
 interface NomineeEditorProps {
   nominee: Nominee | null;

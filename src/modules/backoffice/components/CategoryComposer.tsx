@@ -10,7 +10,7 @@ import {
   type VotingCategory,
 } from '@/modules/voting/api/VotingApi';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
-import FormActions from '@/modules/backoffice/components/FormActions';
+import FormActions from '@/ui/FormActions';
 import {
   FormField,
   FormTitle,
@@ -18,8 +18,8 @@ import {
   SelectField,
   TextAreaField,
   TextField,
-} from '@/modules/backoffice/components/FormFields';
-import ImagePicker from '@/modules/backoffice/components/ImagePicker';
+} from '@/ui/FormFields';
+import ImagePicker from '@/ui/ImagePicker';
 
 interface CategoryComposerProps {
   category: VotingCategory | null;

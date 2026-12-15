@@ -3,7 +3,7 @@ import { FiSearch } from 'react-icons/fi';
 import { cn } from '@/lib/cn';
 import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { type NomineeType } from '@/modules/voting/api/VotingApi';
-import { INPUT_CLASS_NAME } from '@/modules/backoffice/components/FormFields';
+import { INPUT_CLASS_NAME } from '@/ui/FormFields';
 
 export type NomineeTypeFilter = NomineeType | 'all';
 

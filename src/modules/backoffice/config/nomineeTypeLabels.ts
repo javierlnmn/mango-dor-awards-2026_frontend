@@ -1,5 +1,5 @@
 import { type NomineeType } from '@/modules/voting/api/VotingApi';
-import { type SelectOption } from '@/modules/backoffice/components/FormFields';
+import { type SelectOption } from '@/ui/FormFields';
 
 export const NOMINEE_TYPE_LABELS: Record<NomineeType, string> = {
   person: 'Persona',

@@ -10,7 +10,7 @@ import { NOMINEE_TYPE_LABELS } from '@/modules/backoffice/config/nomineeTypeLabe
 import { useNomineeManagement } from '@/modules/backoffice/hooks/useBackoffice';
 import { useManagedSelection } from '@/modules/backoffice/hooks/useManagedSelection';
 import ConfirmDialog from '@/ui/ConfirmDialog';
-import EditorPanel from '@/modules/backoffice/components/EditorPanel';
+import EditorPanel from '@/ui/EditorPanel';
 
 const NomineeManagement = () => {
   const { nomineesQuery, saveMutation, deleteMutation } =

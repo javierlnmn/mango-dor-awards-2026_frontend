@@ -12,7 +12,7 @@ import {
 } from '@/modules/backoffice/hooks/useBackoffice';
 import { useManagedSelection } from '@/modules/backoffice/hooks/useManagedSelection';
 import ConfirmDialog from '@/ui/ConfirmDialog';
-import EditorPanel from '@/modules/backoffice/components/EditorPanel';
+import EditorPanel from '@/ui/EditorPanel';
 
 const CategoryManagement = () => {
   const { categoriesQuery, saveMutation, deleteMutation, reorderMutation } =
