@@ -23,6 +23,27 @@ export class ApiError extends Error {
     };
     return collectMessages(this.body);
   }
+
+  get fieldErrors(): Record<string, string> {
+    const fieldErrors: Record<string, string> = {};
+    const collectFieldErrors = (value: unknown, fieldPath: string) => {
+      if (typeof value === 'string') {
+        fieldErrors[fieldPath] ??= value;
+      } else if (Array.isArray(value)) {
+        value.forEach(item => collectFieldErrors(item, fieldPath));
+      } else if (value && typeof value === 'object') {
+        Object.entries(value).forEach(([key, nestedValue]) =>
+          collectFieldErrors(nestedValue, fieldPath ? `${fieldPath}.${key}` : key)
+        );
+      }
+    };
+    collectFieldErrors(this.body, '');
+    return fieldErrors;
+  }
+
+  static fieldErrorsOf(error: Error | null): Record<string, string> {
+    return error instanceof ApiError ? error.fieldErrors : {};
+  }
 }
 
 export class ApiClient {
