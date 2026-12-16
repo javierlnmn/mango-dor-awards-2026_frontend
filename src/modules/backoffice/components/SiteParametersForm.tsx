@@ -45,7 +45,7 @@ const SiteParametersForm = ({
   };
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-xl space-y-6">
+    <form onSubmit={submit} className="max-w-xl space-y-6">
       <FormTitle>Ajustes de la gala</FormTitle>
       <div className="space-y-2">
         <TextField

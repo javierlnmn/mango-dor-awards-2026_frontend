@@ -54,7 +54,7 @@ const WhitelistManagement = () => {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-10">
+    <div className="max-w-3xl space-y-10">
       <section className="space-y-3">
         <h2 className="font-display text-2xl uppercase text-white">
           Añadir invitados
