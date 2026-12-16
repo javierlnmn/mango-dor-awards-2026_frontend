@@ -19,7 +19,7 @@ const PagePlaceholder = ({ label, title, description }: PagePlaceholderProps) =>
   };
 
   return (
-    <section className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 md:px-12">
+    <section className="mx-auto flex min-h-[100dvh] max-w-4xl flex-col justify-center px-6 md:px-12">
       <SectionHeading label={label} title={title} />
       {description && (
         <p className="mt-6 max-w-xl leading-relaxed text-white/55">

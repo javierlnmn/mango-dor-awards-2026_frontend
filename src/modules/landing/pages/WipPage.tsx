@@ -5,10 +5,10 @@ import GlitchHeadline from '@/modules/landing/components/GlitchHeadline';
 import Background from '@/ui/Background';
 
 const WipPage = () => (
-  <div className="viewfinder relative min-h-screen w-full overflow-x-hidden text-white">
+  <div className="viewfinder relative min-h-[100dvh] w-full overflow-x-hidden text-white">
     <Background />
 
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center">
+    <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-6 text-center">
       <div className="pointer-events-none absolute inset-0 bg-black/60" />
       <div className="pointer-events-none absolute inset-0 [background:radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.92)_100%)]" />
       <div className="animate-flicker pointer-events-none absolute inset-0 bg-black/20" />

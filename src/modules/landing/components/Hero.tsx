@@ -27,7 +27,7 @@ const Hero = () => {
     <section
       ref={heroRef}
       id="home"
-      className="relative flex min-h-screen flex-col px-6 pb-10 pt-24 md:px-12 md:pt-20"
+      className="relative flex min-h-[100dvh] flex-col px-6 pb-10 pt-24 md:px-12 md:pt-20"
     >
       <BroadcastHud />
 

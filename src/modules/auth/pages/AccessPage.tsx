@@ -47,7 +47,7 @@ const AccessPage = () => {
   if (currentUser) return <Navigate to="/voting" replace />;
 
   return (
-    <section className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 md:px-12">
+    <section className="mx-auto flex min-h-[100dvh] max-w-4xl flex-col justify-center px-6 md:px-12">
       <SectionHeading label="Acceso · Cuenta" title="Acceder" />
 
       <div className="glass holo-border relative mt-10 max-w-xl overflow-hidden rounded-xl p-8 md:p-10">
