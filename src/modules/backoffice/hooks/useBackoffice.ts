@@ -116,3 +116,27 @@ export const useNomineeManagement = () => {
 
   return { nomineesQuery, saveMutation, deleteMutation };
 };
+
+export const useWhitelistManagement = () => {
+  const queryClient = useQueryClient();
+  const invalidateWhitelist = () =>
+    queryClient.invalidateQueries({ queryKey: ['backoffice', 'whitelist'] });
+
+  const whitelistQuery = useQuery({
+    queryKey: ['backoffice', 'whitelist'],
+    queryFn: () => backofficeApi.fetchWhitelist(),
+  });
+
+  const addMutation = useMutation({
+    mutationFn: (emails: string[]) => backofficeApi.addWhitelistEmails(emails),
+    onSuccess: invalidateWhitelist,
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (whitelistedEmailId: number) =>
+      backofficeApi.deleteWhitelistEmail(whitelistedEmailId),
+    onSuccess: invalidateWhitelist,
+  });
+
+  return { whitelistQuery, addMutation, deleteMutation };
+};

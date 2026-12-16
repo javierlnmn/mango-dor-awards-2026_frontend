@@ -26,6 +26,16 @@ export interface NomineeDraft {
   details: PersonDetails | MomentDetailsDraft | null;
 }
 
+export interface WhitelistedEmail {
+  id: number;
+  email: string;
+}
+
+export interface WhitelistBatchResult {
+  added_emails: string[];
+  skipped_emails: string[];
+}
+
 const buildImageForm = (imageFile: File) => {
   const imageForm = new FormData();
   imageForm.append('image', imageFile);
@@ -82,6 +92,20 @@ export class BackofficeApi {
 
   deleteNominee(nomineeId: number) {
     return apiClient.delete(`/nominees/nominees/${nomineeId}/`);
+  }
+
+  fetchWhitelist() {
+    return apiClient.get<WhitelistedEmail[]>('/auth/whitelist/');
+  }
+
+  addWhitelistEmails(emails: string[]) {
+    return apiClient.post<WhitelistBatchResult>('/auth/whitelist/', {
+      emails,
+    });
+  }
+
+  deleteWhitelistEmail(whitelistedEmailId: number) {
+    return apiClient.delete(`/auth/whitelist/${whitelistedEmailId}/`);
   }
 }
 
