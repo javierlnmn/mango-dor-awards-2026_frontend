@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react';
 import { FiX } from 'react-icons/fi';
 
+import { ApiError } from '@/lib/api/ApiClient';
 import { type CategoryDraft } from '@/modules/backoffice/api/BackofficeApi';
 import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import { type NewNominee } from '@/modules/backoffice/hooks/useBackoffice';
@@ -54,6 +55,8 @@ const buildCategoryDraft = (category: VotingCategory): CategoryDraft => ({
   nominees: category.nominees.map(nominee => nominee.id),
 });
 
+const FIELDS_WITH_INLINE_ERRORS = ['name', 'code', 'nominee_type', 'description'];
+
 const CategoryComposer = ({
   category,
   nominees,
@@ -62,6 +65,7 @@ const CategoryComposer = ({
   onSave,
   onDelete,
 }: CategoryComposerProps) => {
+  const fieldErrors = ApiError.fieldErrorsOf(saveError);
   const [draft, setDraft] = useState(() =>
     category ? buildCategoryDraft(category) : EMPTY_CATEGORY_DRAFT
   );
@@ -122,6 +126,7 @@ const CategoryComposer = ({
             label="Nombre"
             required
             value={draft.name}
+            error={fieldErrors.name}
             onChange={name => updateDraft({ name })}
           />
           <TextField
@@ -129,6 +134,7 @@ const CategoryComposer = ({
             required
             maxLength={3}
             value={draft.code}
+            error={fieldErrors.code}
             onChange={code => updateDraft({ code: code.toUpperCase() })}
           />
           <SelectField
@@ -136,6 +142,7 @@ const CategoryComposer = ({
             value={draft.nominee_type}
             options={NOMINEE_TYPE_OPTIONS}
             onChange={changeNomineeType}
+            error={fieldErrors.nominee_type}
           />
         </div>
 
@@ -143,6 +150,7 @@ const CategoryComposer = ({
           label="Descripción"
           rows={2}
           value={draft.description}
+          error={fieldErrors.description}
           onChange={description => updateDraft({ description })}
         />
 
@@ -275,6 +283,7 @@ const CategoryComposer = ({
         isSaving={isSaving}
         isDisabled={!isLocked}
         saveError={saveError}
+        fieldsWithInlineErrors={FIELDS_WITH_INLINE_ERRORS}
         onDelete={category ? onDelete : null}
       />
     </form>

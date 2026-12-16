@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react';
 
+import { ApiError } from '@/lib/api/ApiClient';
 import {
   type MomentDetailsDraft,
   type NomineeDraft,
@@ -63,6 +64,15 @@ const PERSON_TEXT_FIELDS: { key: PersonTextField; label: string }[] = [
   { key: 'linkedin_profile', label: 'LinkedIn' },
 ];
 
+const FIELDS_WITH_INLINE_ERRORS = [
+  'name',
+  'type',
+  'description',
+  'details.age',
+  ...PERSON_TEXT_FIELDS.map(field => `details.${field.key}`),
+  'details.happened_on',
+];
+
 const buildEmptyDetails = (nomineeType: NomineeType) => {
   if (nomineeType === 'person') return EMPTY_PERSON_DETAILS;
   if (nomineeType === 'moment') return EMPTY_MOMENT_DETAILS;
@@ -98,6 +108,7 @@ const NomineeEditor = ({
   onSave,
   onDelete,
 }: NomineeEditorProps) => {
+  const fieldErrors = ApiError.fieldErrorsOf(saveError);
   const [draft, setDraft] = useState<NomineeDraft>(() =>
     nominee
       ? buildNomineeDraft(nominee)
@@ -143,6 +154,7 @@ const NomineeEditor = ({
           label="Nombre"
           required
           value={draft.name}
+          error={fieldErrors.name}
           onChange={name => updateDraft({ name })}
         />
         <SelectField
@@ -150,6 +162,7 @@ const NomineeEditor = ({
           disabled={nominee !== null}
           value={draft.type}
           options={NOMINEE_TYPE_OPTIONS}
+          error={fieldErrors.type}
           onChange={nomineeType =>
             updateDraft({
               type: nomineeType,
@@ -163,6 +176,7 @@ const NomineeEditor = ({
         label="Descripción"
         rows={3}
         value={draft.description}
+        error={fieldErrors.description}
         onChange={description => updateDraft({ description })}
       />
 
@@ -173,6 +187,7 @@ const NomineeEditor = ({
             type="number"
             min={0}
             value={personDetails.age ?? ''}
+            error={fieldErrors['details.age']}
             onChange={age => updateDetails({ age: age === '' ? null : Number(age) })}
           />
           {PERSON_TEXT_FIELDS.map(field => (
@@ -181,6 +196,7 @@ const NomineeEditor = ({
               label={field.label}
               type={field.key === 'linkedin_profile' ? 'url' : 'text'}
               value={personDetails[field.key]}
+              error={fieldErrors[`details.${field.key}`]}
               onChange={value =>
                 updateDetails({ [field.key]: value } as Partial<PersonDetails>)
               }
@@ -195,6 +211,7 @@ const NomineeEditor = ({
             label="Fecha"
             type="date"
             value={momentDetails.happened_on ?? ''}
+            error={fieldErrors['details.happened_on']}
             onChange={happenedOn =>
               updateDetails({ happened_on: happenedOn || null })
             }
@@ -223,6 +240,7 @@ const NomineeEditor = ({
       <FormActions
         isSaving={isSaving}
         saveError={saveError}
+        fieldsWithInlineErrors={FIELDS_WITH_INLINE_ERRORS}
         onDelete={nominee ? onDelete : null}
       />
     </form>

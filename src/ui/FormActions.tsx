@@ -4,23 +4,38 @@ interface FormActionsProps {
   isSaving: boolean;
   isDisabled?: boolean;
   saveError: Error | null;
+  fieldsWithInlineErrors: string[];
   onDelete: (() => void) | null;
 }
 
-const describeError = (error: Error) =>
-  error instanceof ApiError && error.messages.length > 0
-    ? error.messages.join(' ')
-    : 'No se ha podido guardar. Inténtalo de nuevo.';
+const GENERIC_SAVE_ERROR = 'No se ha podido guardar. Inténtalo de nuevo.';
+
+const describeGeneralError = (
+  error: Error,
+  fieldsWithInlineErrors: string[]
+) => {
+  const fieldErrors = Object.entries(ApiError.fieldErrorsOf(error));
+  if (fieldErrors.length === 0) return GENERIC_SAVE_ERROR;
+  const generalMessages = fieldErrors
+    .filter(([fieldPath]) => !fieldsWithInlineErrors.includes(fieldPath))
+    .map(([, message]) => message);
+  return generalMessages.length > 0 ? generalMessages.join(' ') : null;
+};
 
 const FormActions = ({
   isSaving,
   isDisabled = false,
   saveError,
+  fieldsWithInlineErrors,
   onDelete,
-}: FormActionsProps) => (
+}: FormActionsProps) => {
+  const generalError =
+    saveError && describeGeneralError(saveError, fieldsWithInlineErrors);
+
+  return (
   <div className="space-y-3">
-    {saveError && (
-      <p className="text-sm text-fuchsia-300">{describeError(saveError)}</p>
+    {generalError && (
+      <p className="text-sm text-fuchsia-300">{generalError}</p>
     )}
     <div className="flex flex-wrap gap-3">
       <button
@@ -42,6 +57,7 @@ const FormActions = ({
       )}
     </div>
   </div>
-);
+  );
+};
 
 export default FormActions;
