@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ComponentType, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { Navigate } from 'react-router-dom';
 
@@ -6,18 +6,28 @@ import { cn } from '@/lib/cn';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 import CategoryManagement from '@/modules/backoffice/components/CategoryManagement';
 import NomineeManagement from '@/modules/backoffice/components/NomineeManagement';
+import WhitelistManagement from '@/modules/backoffice/components/WhitelistManagement';
 
-type BackofficeSection = 'categories' | 'nominees';
+type BackofficeSection = 'categories' | 'nominees' | 'whitelist';
 
 const SECTION_LABELS: Record<BackofficeSection, string> = {
   categories: 'Categorías',
   nominees: 'Nominados',
+  whitelist: 'Invitados',
+};
+
+const SECTION_CONTENT: Record<BackofficeSection, ComponentType> = {
+  categories: CategoryManagement,
+  nominees: NomineeManagement,
+  whitelist: WhitelistManagement,
 };
 
 const BackofficePage = () => {
   const { currentUser, isLoadingCurrentUser } = useAuth();
   const [activeSection, setActiveSection] =
     useState<BackofficeSection>('categories');
+
+  const ActiveSectionContent = SECTION_CONTENT[activeSection];
 
   if (isLoadingCurrentUser) return null;
   if (!currentUser?.is_staff) return <Navigate to="/" replace />;
@@ -65,11 +75,7 @@ const BackofficePage = () => {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8"
         >
-          {activeSection === 'categories' ? (
-            <CategoryManagement />
-          ) : (
-            <NomineeManagement />
-          )}
+          <ActiveSectionContent />
         </motion.div>
       </AnimatePresence>
       </MotionConfig>
