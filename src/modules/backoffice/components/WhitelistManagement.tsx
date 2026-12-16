@@ -3,8 +3,10 @@ import { FiSearch, FiTrash2 } from 'react-icons/fi';
 
 import { ApiError } from '@/lib/api/ApiClient';
 import { cn } from '@/lib/cn';
+import { useAuth } from '@/modules/auth/hooks/useAuth';
 import { type WhitelistedEmail } from '@/modules/backoffice/api/BackofficeApi';
 import { useWhitelistManagement } from '@/modules/backoffice/hooks/useBackoffice';
+import Checkbox from '@/ui/Checkbox';
 import ConfirmDialog from '@/ui/ConfirmDialog';
 import { INPUT_CLASS_NAME } from '@/ui/FormFields';
 import TagInput from '@/ui/TagInput';
@@ -13,13 +15,14 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const isValidEmail = (email: string) => EMAIL_PATTERN.test(email);
 
-const describeAddError = (error: Error) =>
+const describeError = (error: Error, fallbackMessage: string) =>
   error instanceof ApiError && error.messages.length > 0
     ? error.messages.join(' ')
-    : 'No se han podido añadir los correos. Inténtalo de nuevo.';
+    : fallbackMessage;
 
 const WhitelistManagement = () => {
-  const { whitelistQuery, addMutation, deleteMutation } =
+  const { currentUser } = useAuth();
+  const { whitelistQuery, addMutation, staffAccessMutation, deleteMutation } =
     useWhitelistManagement();
   const [pendingEmails, setPendingEmails] = useState<string[]>([]);
   const [searchText, setSearchText] = useState('');
@@ -74,7 +77,10 @@ const WhitelistManagement = () => {
         )}
         {addMutation.error && (
           <p className="text-sm text-fuchsia-300">
-            {describeAddError(addMutation.error)}
+            {describeError(
+              addMutation.error,
+              'No se han podido añadir los correos. Inténtalo de nuevo.'
+            )}
           </p>
         )}
         {addMutation.data && (
@@ -117,6 +123,14 @@ const WhitelistManagement = () => {
             className={cn(INPUT_CLASS_NAME, 'pl-9')}
           />
         </label>
+        {staffAccessMutation.error && (
+          <p className="text-sm text-fuchsia-300">
+            {describeError(
+              staffAccessMutation.error,
+              'No se han podido cambiar los permisos. Inténtalo de nuevo.'
+            )}
+          </p>
+        )}
         {filteredEmails.length === 0 ? (
           <p className="py-6 text-center text-sm text-white/45">
             {whitelistedEmails.length === 0
@@ -130,9 +144,23 @@ const WhitelistManagement = () => {
                 key={whitelistedEmail.id}
                 className="flex items-center justify-between gap-3 py-2"
               >
-                <span className="truncate text-sm text-white/85">
+                <span className="min-w-0 flex-1 truncate text-sm text-white/85">
                   {whitelistedEmail.email}
                 </span>
+                <Checkbox
+                  label="Admin"
+                  checked={whitelistedEmail.is_staff}
+                  disabled={
+                    staffAccessMutation.isPending ||
+                    whitelistedEmail.email === currentUser?.username.toLowerCase()
+                  }
+                  onChange={isStaff =>
+                    staffAccessMutation.mutate({
+                      ...whitelistedEmail,
+                      is_staff: isStaff,
+                    })
+                  }
+                />
                 <button
                   type="button"
                   aria-label={`Quitar ${whitelistedEmail.email}`}
