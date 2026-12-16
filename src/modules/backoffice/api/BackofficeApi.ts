@@ -37,6 +37,10 @@ export interface WhitelistBatchResult {
   skipped_emails: string[];
 }
 
+export interface SiteParameters {
+  voting_unlock_datetime: string | null;
+}
+
 const buildImageForm = (imageFile: File) => {
   const imageForm = new FormData();
   imageForm.append('image', imageFile);
@@ -109,6 +113,17 @@ export class BackofficeApi {
     return apiClient.patch<WhitelistedEmail>(
       `/auth/whitelist/${whitelistedEmailId}/`,
       { is_staff: isStaff }
+    );
+  }
+
+  fetchSiteParameters() {
+    return apiClient.get<SiteParameters>('/common/site-parameters/');
+  }
+
+  saveSiteParameters(siteParameters: SiteParameters) {
+    return apiClient.put<SiteParameters>(
+      '/common/site-parameters/',
+      siteParameters
     );
   }
 

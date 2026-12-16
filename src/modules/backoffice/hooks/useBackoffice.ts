@@ -4,6 +4,7 @@ import {
   backofficeApi,
   type CategoryDraft,
   type NomineeDraft,
+  type SiteParameters,
   type WhitelistedEmail,
 } from '@/modules/backoffice/api/BackofficeApi';
 
@@ -146,4 +147,21 @@ export const useWhitelistManagement = () => {
   });
 
   return { whitelistQuery, addMutation, staffAccessMutation, deleteMutation };
+};
+
+export const useSiteParametersManagement = () => {
+  const invalidateManagedData = useInvalidateManagedData();
+
+  const siteParametersQuery = useQuery({
+    queryKey: ['backoffice', 'siteParameters'],
+    queryFn: () => backofficeApi.fetchSiteParameters(),
+  });
+
+  const saveMutation = useMutation({
+    mutationFn: (siteParameters: SiteParameters) =>
+      backofficeApi.saveSiteParameters(siteParameters),
+    onSuccess: invalidateManagedData,
+  });
+
+  return { siteParametersQuery, saveMutation };
 };
