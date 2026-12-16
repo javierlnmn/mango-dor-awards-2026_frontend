@@ -61,7 +61,7 @@ const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
   const { currentUser, isLoadingCurrentUser } = useAuth();
 
   return (
-  <div className="flex h-full flex-col p-6">
+  <div className="flex h-full flex-col p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
     <Link to="/" onClick={onNavigate} className="group flex items-center gap-3">
       <img
         src={logo}
@@ -153,7 +153,7 @@ const Sidebar = () => {
         <FiMenu className="text-xl" />
       </button>
 
-      <aside className="glass fixed left-0 top-0 z-40 hidden h-screen w-56 border-0 md:block xl:w-64">
+      <aside className="glass fixed left-0 top-0 z-40 hidden h-[100dvh] w-56 border-0 md:block xl:w-64">
         <RightEdge />
         <NavContent activePath={activePath} onNavigate={() => {}} />
       </aside>
@@ -173,7 +173,7 @@ const Sidebar = () => {
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-              className="glass fixed left-0 top-0 z-50 h-screen w-72 border-0 md:hidden"
+              className="glass fixed left-0 top-0 z-50 h-[100dvh] w-72 border-0 md:hidden"
             >
               <RightEdge />
               <button
