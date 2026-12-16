@@ -35,7 +35,7 @@ interface TextFieldProps {
   label: string;
   value: string | number;
   onChange: (value: string) => void;
-  type?: 'text' | 'number' | 'url' | 'date';
+  type?: 'text' | 'number' | 'url' | 'date' | 'datetime-local';
   required?: boolean;
   maxLength?: number;
   min?: number;
