@@ -388,6 +388,18 @@ body {
   box-shadow: 0 0 8px rgb(34 211 238 / 0.6);
 }
 
+input[type='date'],
+input[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 2.625rem;
+}
+
+input[type='date']::-webkit-date-and-time-value,
+input[type='datetime-local']::-webkit-date-and-time-value {
+  text-align: left;
+}
+
 .app-dialog {
   opacity: 0;
   scale: 0.92;
