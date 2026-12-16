@@ -31,13 +31,15 @@ const formatMomentDate = (isoDate: string) =>
 const PersonFacts = ({ details }: { details: PersonDetails }) => (
   <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
     {[
-      ['Edad', `${details.age} años`],
+      ['Edad', details.age === null ? '' : `${details.age} años`],
       ['Nacionalidad', details.nationalities],
       ['Formación', details.education],
       ['Experiencia', details.experience],
       ['Habilidades', details.skills],
       ['Idiomas', details.languages],
-    ].map(([label, value]) => (
+    ]
+      .filter(([, value]) => value)
+      .map(([label, value]) => (
       <div key={label}>
         <dt className="font-mono-retro text-[10px] uppercase tracking-[0.2em] text-cyan-300/60">
           {label}
@@ -100,7 +102,7 @@ const NomineeCard = ({
             className="overflow-hidden"
           >
             <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
-              {momentDetails && (
+              {momentDetails?.happened_on && (
                 <p className="font-mono-retro text-[11px] uppercase tracking-[0.15em] text-cyan-300/70">
                   {formatMomentDate(momentDetails.happened_on)}
                 </p>

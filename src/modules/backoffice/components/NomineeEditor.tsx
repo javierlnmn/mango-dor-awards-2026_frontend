@@ -36,7 +36,7 @@ interface NomineeEditorProps {
 }
 
 const EMPTY_PERSON_DETAILS: PersonDetails = {
-  age: 0,
+  age: null,
   gender: '',
   nationalities: '',
   education: '',
@@ -47,7 +47,7 @@ const EMPTY_PERSON_DETAILS: PersonDetails = {
 };
 
 const EMPTY_MOMENT_DETAILS: MomentDetailsDraft = {
-  happened_on: '',
+  happened_on: null,
   people: [],
 };
 
@@ -172,8 +172,8 @@ const NomineeEditor = ({
             label="Edad"
             type="number"
             min={0}
-            value={personDetails.age}
-            onChange={age => updateDetails({ age: Number(age) })}
+            value={personDetails.age ?? ''}
+            onChange={age => updateDetails({ age: age === '' ? null : Number(age) })}
           />
           {PERSON_TEXT_FIELDS.map(field => (
             <TextField
@@ -194,8 +194,10 @@ const NomineeEditor = ({
           <TextField
             label="Fecha"
             type="date"
-            value={momentDetails.happened_on}
-            onChange={happenedOn => updateDetails({ happened_on: happenedOn })}
+            value={momentDetails.happened_on ?? ''}
+            onChange={happenedOn =>
+              updateDetails({ happened_on: happenedOn || null })
+            }
           />
           <div className="space-y-2">
             <p className="font-mono-retro text-[10px] uppercase tracking-[0.2em] text-cyan-300/70">

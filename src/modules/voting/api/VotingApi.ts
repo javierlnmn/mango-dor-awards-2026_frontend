@@ -13,7 +13,7 @@ export interface LiveVoting {
 }
 
 export interface PersonDetails {
-  age: number;
+  age: number | null;
   gender: string;
   nationalities: string;
   education: string;
@@ -24,7 +24,7 @@ export interface PersonDetails {
 }
 
 export interface MomentDetails {
-  happened_on: string;
+  happened_on: string | null;
   people: { id: number; name: string }[];
 }
 

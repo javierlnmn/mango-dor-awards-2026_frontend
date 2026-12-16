@@ -15,7 +15,7 @@ export interface CategoryDraft {
 }
 
 export interface MomentDetailsDraft {
-  happened_on: string;
+  happened_on: string | null;
   people: number[];
 }
 
