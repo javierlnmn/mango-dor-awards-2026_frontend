@@ -1,69 +1,98 @@
-# React + TypeScript + Vite
+# Mango d'Or Awards — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app for the Mango d'Or Awards, a live voting gala for a group of friends. Guests sign in with Google, follow
+the categories that the admin opens one at a time, vote from their phones and watch the results revealed live.
 
-Currently, two official plugins are available:
+The API lives in a separate repository, `mango-dor-awards-2026_backend`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Architecture
 
-## Expanding the ESLint configuration
+- **React 19 + TypeScript**, built with **Vite**.
+- **Styling:** Tailwind CSS v4, with a retro synthwave look defined in `src/styles/index.css`.
+- **Animation:** Motion.
+- **Routing:** React Router.
+- **Server data:** TanStack Query. The live voting state and the category board are polled every 2 seconds.
+- **API access:** one `ApiClient` class that adds the JWT token and refreshes it when it expires.
+- **Login:** Google sign-in through `@react-oauth/google`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Folder structure
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Folder         | Content                                                                     |
+| -------------- | --------------------------------------------------------------------------- |
+| `src/app`      | App entry point, router and the shared query client                         |
+| `src/modules`  | Features, each with its own `api`, `components`, `hooks`, `config`, `pages` |
+| `src/ui`       | Reusable components: layout, dialogs, form fields, backgrounds              |
+| `src/lib`      | Framework-free helpers: API client, class names, theme, motion presets      |
+| `src/config`   | Site-wide settings                                                          |
+| `src/styles`   | Global CSS, design tokens and keyframes                                     |
+| `public`       | Favicons and the web manifest                                               |
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+A component goes to `src/ui` only when it does not depend on any module.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+## Modules
+
+| Module       | Route         | Responsibility                                                                   |
+| ------------ | ------------- | -------------------------------------------------------------------------------- |
+| `landing`    | `/`           | Home page with the countdown to the gala, and its live and finished states       |
+| `auth`       | `/access`     | Google sign-in, session state and logout                                         |
+| `voting`     | `/voting`     | The live gala: nominee cards, live tally, reveal podium and the admin controls   |
+| `backoffice` | `/backoffice` | Staff-only management of categories, nominees and the guest whitelist            |
+
+## Development
+
+**Requirements:** Node 22 and Yarn. The backend must be running for the app to load data.
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <your-repo-url>
+   cd mango-dor-awards-2026_frontend
+   ```
+
+2. **Install the dependencies**
+
+   ```bash
+   yarn install
+   ```
+
+3. **Create your `.env`**
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Then fill in the values:
+   - `VITE_API_URL`: the backend API, for example `http://localhost:8000/api/v1`.
+   - `VITE_GOOGLE_CLIENT_ID`: the Google OAuth client ID. It must match the backend's.
+   - `VITE_FORCE_WIP`: set it to `true` to show the "work in progress" teaser on every route.
+
+4. **Start the development server**
+
+   ```bash
+   yarn dev
+   ```
+
+   The app runs at http://localhost:5173. The backend must allow this origin in `CORS_ALLOWED_ORIGINS`.
+
+**Checks:**
+- `yarn lint` runs ESLint, and `yarn lint:fix` fixes what it can.
+- `yarn format` formats the code with Prettier, and `yarn format:check` only reports.
+- `yarn typecheck` runs the TypeScript compiler without output.
+
+## Deployment
+
+The `Dockerfile` builds the app with Node and serves it with nginx on port `80`. `nginx.conf` sends every route
+to `index.html`, so the client-side routes work on reload.
+
+Vite writes the environment values into the bundle at build time. The Docker build ignores `.env`, so pass each
+value as a build argument:
+
+```bash
+docker build \
+  --build-arg VITE_API_URL=https://<backend-domain>/api/v1 \
+  --build-arg VITE_GOOGLE_CLIENT_ID=<client-id> \
+  -t mango-dor-awards-frontend .
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactDom from 'eslint-plugin-react-dom';
-import reactX from 'eslint-plugin-react-x';
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
-```
+If a build argument is missing, the app is built without that value. For example, without `VITE_API_URL` the API
+requests go to the frontend's own nginx and fail.
