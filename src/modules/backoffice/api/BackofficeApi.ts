@@ -29,6 +29,7 @@ export interface NomineeDraft {
 export interface WhitelistedEmail {
   id: number;
   email: string;
+  is_staff: boolean;
 }
 
 export interface WhitelistBatchResult {
@@ -102,6 +103,13 @@ export class BackofficeApi {
     return apiClient.post<WhitelistBatchResult>('/auth/whitelist/', {
       emails,
     });
+  }
+
+  changeWhitelistStaffAccess(whitelistedEmailId: number, isStaff: boolean) {
+    return apiClient.patch<WhitelistedEmail>(
+      `/auth/whitelist/${whitelistedEmailId}/`,
+      { is_staff: isStaff }
+    );
   }
 
   deleteWhitelistEmail(whitelistedEmailId: number) {

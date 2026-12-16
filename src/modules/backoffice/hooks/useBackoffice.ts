@@ -4,6 +4,7 @@ import {
   backofficeApi,
   type CategoryDraft,
   type NomineeDraft,
+  type WhitelistedEmail,
 } from '@/modules/backoffice/api/BackofficeApi';
 
 interface SaveRequest<Draft> {
@@ -132,11 +133,17 @@ export const useWhitelistManagement = () => {
     onSuccess: invalidateWhitelist,
   });
 
+  const staffAccessMutation = useMutation({
+    mutationFn: ({ id, is_staff }: WhitelistedEmail) =>
+      backofficeApi.changeWhitelistStaffAccess(id, is_staff),
+    onSuccess: invalidateWhitelist,
+  });
+
   const deleteMutation = useMutation({
     mutationFn: (whitelistedEmailId: number) =>
       backofficeApi.deleteWhitelistEmail(whitelistedEmailId),
     onSuccess: invalidateWhitelist,
   });
 
-  return { whitelistQuery, addMutation, deleteMutation };
+  return { whitelistQuery, addMutation, staffAccessMutation, deleteMutation };
 };
