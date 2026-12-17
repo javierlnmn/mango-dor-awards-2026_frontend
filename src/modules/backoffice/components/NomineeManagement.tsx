@@ -49,6 +49,7 @@ const NomineeManagement = () => {
           />
         }
         emptyMessage="Ningún nominado coincide con la búsqueda."
+        isLoading={nomineesQuery.isPending}
         items={filteredNominees.map(nominee => ({
           id: nominee.id,
           title: nominee.name,

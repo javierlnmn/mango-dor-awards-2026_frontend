@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
+import { SkeletonList, SkeletonText } from '@/ui/Skeleton';
 
 export interface ManagedItem {
   id: number;
@@ -13,16 +14,28 @@ interface ManagedItemListProps {
   title: string;
   filters?: ReactNode;
   emptyMessage: string;
+  isLoading: boolean;
   items: ManagedItem[];
   selectedId: number | null;
   createLabel: string;
   onSelect: (itemId: number | null) => void;
 }
 
+const MANAGED_ITEM_SKELETON = (
+  <div className="rounded-lg border-l-2 border-l-white/5 px-3 py-3">
+    <SkeletonText textClassName="text-sm" sampleText="Nombre del nominado" />
+    <SkeletonText
+      textClassName="font-mono-retro text-[10px] uppercase tracking-[0.2em]"
+      sampleText="Persona"
+    />
+  </div>
+);
+
 const ManagedItemList = ({
   title,
   filters,
   emptyMessage,
+  isLoading,
   items,
   selectedId,
   createLabel,
@@ -35,7 +48,10 @@ const ManagedItemList = ({
       onCreate={() => onSelect(null)}
     />
     {filters}
-    {items.length === 0 && (
+    {isLoading && (
+      <SkeletonList rowCount={6} row={MANAGED_ITEM_SKELETON} className="space-y-1" />
+    )}
+    {!isLoading && items.length === 0 && (
       <p className="px-3 py-3 text-sm text-white/40">{emptyMessage}</p>
     )}
     <ul className="space-y-1">

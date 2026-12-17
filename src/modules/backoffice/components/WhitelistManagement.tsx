@@ -9,6 +9,7 @@ import { useWhitelistManagement } from '@/modules/backoffice/hooks/useBackoffice
 import Checkbox from '@/ui/Checkbox';
 import ConfirmDialog from '@/ui/ConfirmDialog';
 import { INPUT_CLASS_NAME } from '@/ui/FormFields';
+import { SkeletonBar, SkeletonList } from '@/ui/Skeleton';
 import TagInput from '@/ui/TagInput';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -19,6 +20,18 @@ const describeError = (error: Error, fallbackMessage: string) =>
   error instanceof ApiError && error.messages.length > 0
     ? error.messages.join(' ')
     : fallbackMessage;
+
+const WHITELIST_ROW_SKELETON = (
+  <div className="flex items-center gap-3 py-2">
+    <span className="min-w-0 flex-1">
+      <SkeletonBar className="h-3.5 w-3/5" />
+    </span>
+    <SkeletonBar className="h-5 w-16" />
+    <span className="flex h-11 w-11 items-center justify-center">
+      <SkeletonBar className="h-4 w-4" />
+    </span>
+  </div>
+);
 
 const WhitelistManagement = () => {
   const { currentUser } = useAuth();
@@ -131,7 +144,13 @@ const WhitelistManagement = () => {
             )}
           </p>
         )}
-        {filteredEmails.length === 0 ? (
+        {whitelistQuery.isPending ? (
+          <SkeletonList
+            rowCount={6}
+            row={WHITELIST_ROW_SKELETON}
+            className="divide-y divide-white/10"
+          />
+        ) : filteredEmails.length === 0 ? (
           <p className="py-6 text-center text-sm text-white/45">
             {whitelistedEmails.length === 0
               ? 'Todavía no hay invitados.'

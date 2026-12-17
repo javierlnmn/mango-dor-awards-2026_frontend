@@ -5,9 +5,11 @@ import { cn } from '@/lib/cn';
 import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 import { type VotingCategory } from '@/modules/voting/api/VotingApi';
 import { VOTING_STATUS_DISPLAY } from '@/modules/voting/config/votingStatusDisplay';
+import { SkeletonBar, SkeletonList, SkeletonText } from '@/ui/Skeleton';
 
 interface GalaRundownProps {
   categories: VotingCategory[];
+  isLoading: boolean;
   filters: ReactNode;
   isCategoryVisible: (category: VotingCategory) => boolean;
   selectedCategoryId: number | null;
@@ -19,8 +21,30 @@ interface GalaRundownProps {
 const MOVE_BUTTON_CLASS_NAME =
   'flex h-9 w-9 items-center justify-center rounded-lg text-white/50 transition-colors hover:bg-white/5 hover:text-white disabled:opacity-20 disabled:hover:bg-transparent';
 
+const RUNDOWN_ITEM_SKELETON = (
+  <div className="flex items-center gap-2 rounded-lg border-l-2 border-l-white/5 pr-2">
+    <span className="flex min-w-0 flex-1 items-center gap-3 px-3 py-3">
+      <SkeletonText
+        textClassName="font-brutal w-7 text-lg font-black"
+        sampleText="00"
+      />
+      <span className="min-w-0 flex-1">
+        <SkeletonText textClassName="text-sm" sampleText="Nombre de la categoría" />
+        <SkeletonText
+          textClassName="font-mono-retro text-[10px] uppercase tracking-[0.2em]"
+          sampleText="COD · 5 nominados · Bloqueada"
+        />
+      </span>
+    </span>
+    <span className="flex h-9 w-[4.75rem] items-center justify-center">
+      <SkeletonBar className="h-4 w-12" />
+    </span>
+  </div>
+);
+
 const GalaRundown = ({
   categories,
+  isLoading,
   filters,
   isCategoryVisible,
   selectedCategoryId,
@@ -54,7 +78,10 @@ const GalaRundown = ({
         onCreate={() => onSelect(null)}
       />
       {filters}
-      {visibleCategories.length === 0 && (
+      {isLoading && (
+        <SkeletonList rowCount={6} row={RUNDOWN_ITEM_SKELETON} className="space-y-1" />
+      )}
+      {!isLoading && visibleCategories.length === 0 && (
         <p className="px-3 py-3 text-sm text-white/40">
           Ninguna categoría coincide con la búsqueda.
         </p>
