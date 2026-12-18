@@ -162,6 +162,7 @@ const CategoryComposer = ({
             onFileChange={setImageFile}
           />
         </FormField>
+      </fieldset>
 
         <section className="space-y-3">
           <h3 className="font-mono-retro text-[11px] uppercase tracking-[0.25em] text-cyan-300/80">
@@ -178,20 +179,22 @@ const CategoryComposer = ({
                 <span className="min-w-0 flex-1 truncate text-sm text-white">
                   {nominee.name}
                 </span>
-                <button
-                  type="button"
-                  aria-label={`Quitar a ${nominee.name}`}
-                  onClick={() =>
-                    updateDraft({
-                      nominees: draft.nominees.filter(
-                        nomineeId => nomineeId !== nominee.id
-                      ),
-                    })
-                  }
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-white/50 hover:bg-white/5 hover:text-fuchsia-200"
-                >
-                  <FiX />
-                </button>
+                {isLocked && (
+                  <button
+                    type="button"
+                    aria-label={`Quitar a ${nominee.name}`}
+                    onClick={() =>
+                      updateDraft({
+                        nominees: draft.nominees.filter(
+                          nomineeId => nomineeId !== nominee.id
+                        ),
+                      })
+                    }
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-white/50 hover:bg-white/5 hover:text-fuchsia-200"
+                  >
+                    <FiX />
+                  </button>
+                )}
               </li>
             ))}
             {newNominees.map((newNominee, newNomineeIndex) => (
@@ -223,6 +226,8 @@ const CategoryComposer = ({
             ))}
           </ul>
 
+          {isLocked && (
+          <>
           <div className="grid gap-3 rounded-lg bg-white/5 p-3 sm:grid-cols-[1fr_auto_auto] sm:items-center">
             <input
               placeholder="Nombre del nuevo nominado"
@@ -276,8 +281,9 @@ const CategoryComposer = ({
               ))}
             </select>
           )}
+          </>
+          )}
         </section>
-      </fieldset>
 
       <FormActions
         isSaving={isSaving}
