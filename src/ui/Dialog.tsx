@@ -33,7 +33,7 @@ const Dialog = ({
     <dialog
       ref={dialogRef}
       aria-label={label}
-      onClose={onClose}
+      onClose={event => event.target === event.currentTarget && onClose()}
       onClick={event => event.target === event.currentTarget && onClose()}
       className={cn(
         'app-dialog m-auto max-h-none max-w-none overflow-visible bg-transparent p-0',
