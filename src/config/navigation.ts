@@ -1,4 +1,4 @@
-export type NavRequirement = 'staff';
+export type NavRequirement = 'staff' | 'galaFinished';
 
 export interface NavItem {
   href: string;
@@ -9,6 +9,6 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Inicio' },
   { href: '/voting', label: 'Votación' },
-  { href: '/results', label: 'Resultados' },
+  { href: '/results', label: 'Resultados', requirements: ['galaFinished'] },
   { href: '/backoffice', label: 'Gestión', requirements: ['staff'] },
 ];

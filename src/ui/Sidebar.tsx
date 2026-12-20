@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router-dom';
 import logo from '@/assets/logo.png';
 import { NAV_ITEMS, type NavRequirement } from '@/config/navigation';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
+import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 
 interface NavContentProps {
   activePath: string;
@@ -59,8 +60,10 @@ const SignedInUserPanel = ({ firstName }: SignedInUserPanelProps) => {
 
 const useVisibleNavItems = () => {
   const { currentUser } = useAuth();
+  const { data: liveVoting } = useLiveVoting();
   const metRequirements: Record<NavRequirement, boolean> = {
     staff: currentUser?.is_staff ?? false,
+    galaFinished: liveVoting?.is_gala_finished ?? false,
   };
   return NAV_ITEMS.filter((item) =>
     (item.requirements ?? []).every(
