@@ -123,7 +123,11 @@ const VotingPage = () => {
             {...STAGE_TRANSITION}
             className="mx-auto mt-8 max-w-3xl"
           >
-            <RevealPodium board={board} nominees={category.nominees} />
+            <RevealPodium
+              board={board}
+              nominees={category.nominees}
+              canSkipAnimation={liveVoting?.is_gala_finished ?? false}
+            />
           </motion.div>
         )}
         {board && category.voting_status !== 'revealed' && (
