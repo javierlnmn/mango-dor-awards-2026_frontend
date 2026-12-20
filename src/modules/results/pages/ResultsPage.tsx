@@ -19,6 +19,10 @@ const ResultsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab: ResultsTab =
     searchParams.get('tab') === 'nominees' ? 'nominees' : 'categories';
+  const focusedNomineeParam = searchParams.get('nominee');
+  const focusedNomineeId = focusedNomineeParam
+    ? Number(focusedNomineeParam)
+    : null;
 
   const selectTab = (tab: ResultsTab) =>
     setSearchParams(tab === 'categories' ? {} : { tab }, { replace: true });
@@ -73,7 +77,10 @@ const ResultsPage = () => {
                     ))}
                   </div>
                 ) : (
-                  <NomineeDirectory categories={results} />
+                  <NomineeDirectory
+                    categories={results}
+                    focusedNomineeId={focusedNomineeId}
+                  />
                 )}
               </motion.div>
             </AnimatePresence>

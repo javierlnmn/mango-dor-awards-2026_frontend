@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { FaTrophy } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
@@ -10,6 +11,7 @@ import { rankNominees } from '@/modules/voting/lib/rankNominees';
 
 interface NomineeDirectoryProps {
   categories: CategoryResults[];
+  focusedNomineeId: number | null;
 }
 
 interface PodiumFinish {
@@ -45,8 +47,20 @@ const buildDirectory = (categories: CategoryResults[]) => {
   );
 };
 
-const NomineeDirectory = ({ categories }: NomineeDirectoryProps) => {
+const getNomineeAnchorId = (nomineeId: number) => `nominee-${nomineeId}`;
+
+const NomineeDirectory = ({
+  categories,
+  focusedNomineeId,
+}: NomineeDirectoryProps) => {
   const directory = buildDirectory(categories);
+
+  useEffect(() => {
+    if (focusedNomineeId === null) return;
+    document
+      .getElementById(getNomineeAnchorId(focusedNomineeId))
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [focusedNomineeId]);
 
   return (
     <div className="space-y-14">
@@ -65,8 +79,19 @@ const NomineeDirectory = ({ categories }: NomineeDirectoryProps) => {
               </span>
             </h2>
             <div className="mt-5 grid items-start gap-4 xl:grid-cols-2">
-              {groupEntries.map(entry => (
-                <NomineeCard key={entry.nominee.id} nominee={entry.nominee}>
+              {groupEntries.map(entry => {
+                const isFocused = entry.nominee.id === focusedNomineeId;
+                return (
+                <div
+                  key={entry.nominee.id}
+                  id={getNomineeAnchorId(entry.nominee.id)}
+                  className="scroll-mt-24"
+                >
+                <NomineeCard
+                  nominee={entry.nominee}
+                  isHighlighted={isFocused}
+                  isInitiallyShowingDetails={isFocused}
+                >
                   {entry.podiumFinishes.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {entry.podiumFinishes.map(({ category, place }) => (
@@ -89,7 +114,9 @@ const NomineeDirectory = ({ categories }: NomineeDirectoryProps) => {
                   </ul>
                   )}
                 </NomineeCard>
-              ))}
+                </div>
+                );
+              })}
             </div>
           </section>
         );

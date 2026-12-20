@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
 import { FaMedal, FaTrophy } from 'react-icons/fa';
+import { FiChevronRight } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
 
 import { cn } from '@/lib/cn';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
@@ -65,6 +67,11 @@ const RankingList = ({ ranking }: RankingListProps) => (
             nominee={rankedNominee.nominee}
             className={podiumPlaceStyle ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12'}
           />
+          <Link
+            to={`/results?tab=nominees&nominee=${rankedNominee.nominee.id}`}
+            aria-label={`Ver detalles de ${rankedNominee.nominee.name}`}
+            className="group flex min-w-0 flex-1 items-center gap-2"
+          >
           <div className="min-w-0 flex-1">
             {podiumPlaceStyle && (
               <p className="font-mono-retro text-[10px] uppercase tracking-[0.25em] text-white/50">
@@ -84,6 +91,8 @@ const RankingList = ({ ranking }: RankingListProps) => (
               {rankedNominee.nominee.name}
             </p>
           </div>
+          <FiChevronRight className="shrink-0 text-white/30 transition duration-200 group-hover:translate-x-1 group-hover:text-cyan-200" />
+          </Link>
           <div className="flex shrink-0 flex-col items-end">
             <span
               className={cn(

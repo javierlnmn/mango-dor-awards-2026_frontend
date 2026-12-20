@@ -13,6 +13,7 @@ import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
 interface NomineeCardProps {
   nominee: Nominee;
   isHighlighted?: boolean;
+  isInitiallyShowingDetails?: boolean;
   children?: ReactNode;
 }
 
@@ -48,9 +49,12 @@ const PersonFacts = ({ details }: { details: PersonDetails }) => (
 const NomineeCard = ({
   nominee,
   isHighlighted = false,
+  isInitiallyShowingDetails = false,
   children,
 }: NomineeCardProps) => {
-  const [isShowingDetails, setIsShowingDetails] = useState(false);
+  const [isShowingDetails, setIsShowingDetails] = useState(
+    isInitiallyShowingDetails
+  );
   const personDetails =
     nominee.type === 'person' ? (nominee.details as PersonDetails | null) : null;
   const momentDetails =
