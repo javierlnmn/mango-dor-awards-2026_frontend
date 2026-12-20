@@ -4,7 +4,7 @@ import { FiArrowRight, FiLogOut, FiMenu, FiX } from 'react-icons/fi';
 import { Link, useLocation } from 'react-router-dom';
 
 import logo from '@/assets/logo.png';
-import { NAV_ITEMS } from '@/config/navigation';
+import { NAV_ITEMS, type NavRequirement } from '@/config/navigation';
 import { useAuth } from '@/modules/auth/hooks/useAuth';
 
 interface NavContentProps {
@@ -57,8 +57,21 @@ const SignedInUserPanel = ({ firstName }: SignedInUserPanelProps) => {
   );
 };
 
+const useVisibleNavItems = () => {
+  const { currentUser } = useAuth();
+  const metRequirements: Record<NavRequirement, boolean> = {
+    staff: currentUser?.is_staff ?? false,
+  };
+  return NAV_ITEMS.filter((item) =>
+    (item.requirements ?? []).every(
+      (requirement) => metRequirements[requirement]
+    )
+  );
+};
+
 const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
   const { currentUser, isLoadingCurrentUser } = useAuth();
+  const visibleNavItems = useVisibleNavItems();
 
   return (
   <div className="flex h-full flex-col p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
@@ -83,9 +96,7 @@ const NavContent = ({ activePath, onNavigate }: NavContentProps) => {
         Navegación
       </p>
       <ul className="space-y-1">
-        {NAV_ITEMS.filter(
-          (item) => !item.isStaffOnly || currentUser?.is_staff
-        ).map((item) => {
+        {visibleNavItems.map((item) => {
           const isActive = activePath === item.href;
           return (
             <li key={item.href}>
