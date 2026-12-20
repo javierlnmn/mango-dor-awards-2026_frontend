@@ -36,6 +36,7 @@ A component goes to `src/ui` only when it does not depend on any module.
 | `landing`    | `/`           | Home page with the countdown to the gala, and its live and finished states       |
 | `auth`       | `/access`     | Google sign-in, session state and logout                                         |
 | `voting`     | `/voting`     | The live gala: nominee cards, live tally, reveal podium and the admin controls   |
+| `results`    | `/results`    | After the gala: a category grid with a ranking page each, and the nominee list   |
 | `backoffice` | `/backoffice` | Staff-only management of categories, nominees and the guest whitelist            |
 
 ## Development
