@@ -11,6 +11,7 @@ import CategoryHeader from '@/modules/voting/components/CategoryHeader';
 import CategoryIntro from '@/modules/voting/components/CategoryIntro';
 import LiveTally from '@/modules/voting/components/LiveTally';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
+import PointsSelector from '@/modules/voting/components/PointsSelector';
 import RevealPodium from '@/modules/voting/components/RevealPodium';
 import SignalLoader from '@/modules/voting/components/SignalLoader';
 import StandbyScreen from '@/modules/voting/components/StandbyScreen';
@@ -148,19 +149,30 @@ const VotingPage = () => {
                 </p>
               )}
               <div className="grid items-start gap-4 xl:grid-cols-2">
-                {category.nominees.map(nominee => (
-                  <NomineeCard
-                    key={nominee.id}
-                    nominee={nominee}
-                    givenPoints={ballot.pointsFor(nominee.id)}
-                    pointsGivenToOthers={ballot.picks
-                      .filter(pick => pick.nominee !== nominee.id)
-                      .map(pick => pick.points)}
-                    canVote={canVote}
-                    isVotingClosed={!isOpen}
-                    onTogglePoints={points => togglePoints(nominee.id, points)}
-                  />
-                ))}
+                {category.nominees.map(nominee => {
+                  const givenPoints = ballot.pointsFor(nominee.id);
+                  return (
+                    <NomineeCard
+                      key={nominee.id}
+                      nominee={nominee}
+                      isHighlighted={Boolean(givenPoints)}
+                    >
+                      {canVote && (
+                        <PointsSelector
+                          nomineeName={nominee.name}
+                          givenPoints={givenPoints}
+                          pointsGivenToOthers={ballot.picks
+                            .filter(pick => pick.nominee !== nominee.id)
+                            .map(pick => pick.points)}
+                          isDisabled={!isOpen}
+                          onTogglePoints={points =>
+                            togglePoints(nominee.id, points)
+                          }
+                        />
+                      )}
+                    </NomineeCard>
+                  );
+                })}
               </div>
             </div>
           </motion.div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FiChevronDown } from 'react-icons/fi';
 
@@ -7,18 +7,13 @@ import {
   type MomentDetails,
   type Nominee,
   type PersonDetails,
-  type PointValue,
 } from '@/modules/voting/api/VotingApi';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
-import PointsSelector from '@/modules/voting/components/PointsSelector';
 
 interface NomineeCardProps {
   nominee: Nominee;
-  givenPoints: PointValue | null;
-  pointsGivenToOthers: PointValue[];
-  canVote: boolean;
-  isVotingClosed: boolean;
-  onTogglePoints: (points: PointValue) => void;
+  isHighlighted?: boolean;
+  children?: ReactNode;
 }
 
 const formatMomentDate = (isoDate: string) =>
@@ -52,11 +47,8 @@ const PersonFacts = ({ details }: { details: PersonDetails }) => (
 
 const NomineeCard = ({
   nominee,
-  givenPoints,
-  pointsGivenToOthers,
-  canVote,
-  isVotingClosed,
-  onTogglePoints,
+  isHighlighted = false,
+  children,
 }: NomineeCardProps) => {
   const [isShowingDetails, setIsShowingDetails] = useState(false);
   const personDetails =
@@ -68,7 +60,7 @@ const NomineeCard = ({
     <article
       className={cn(
         'glass rounded-xl border-0 border-l-2 p-4 transition-colors duration-300 md:p-5',
-        givenPoints ? 'border-l-cyan-300' : 'border-l-transparent'
+        isHighlighted ? 'border-l-cyan-300' : 'border-l-transparent'
       )}
     >
       <div className="flex gap-4">
@@ -123,15 +115,7 @@ const NomineeCard = ({
         )}
       </AnimatePresence>
 
-      {canVote && (
-        <PointsSelector
-          nomineeName={nominee.name}
-          givenPoints={givenPoints}
-          pointsGivenToOthers={pointsGivenToOthers}
-          isDisabled={isVotingClosed}
-          onTogglePoints={onTogglePoints}
-        />
-      )}
+      {children}
     </article>
   );
 };
