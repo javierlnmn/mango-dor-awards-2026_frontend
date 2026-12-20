@@ -9,17 +9,15 @@ import {
   type Nominee,
 } from '@/modules/voting/api/VotingApi';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
+import {
+  type RankedNominee,
+  rankNominees,
+} from '@/modules/voting/lib/rankNominees';
 
 interface RevealPodiumProps {
   board: CategoryBoard;
   nominees: Nominee[];
   canSkipAnimation: boolean;
-}
-
-interface RankedNominee {
-  nominee: Nominee;
-  totalPoints: number;
-  place: number;
 }
 
 const PODIUM_SIZE = 3;
@@ -43,17 +41,6 @@ const RUNNERS_UP_DELAY_SECONDS =
   NAME_REVEAL_DURATION_SECONDS;
 const RUNNER_UP_REVEAL_DURATION_SECONDS = 0.4;
 const RUNNER_UP_STAGGER_SECONDS = 0.08;
-
-const rankNominees = (board: CategoryBoard, nominees: Nominee[]) =>
-  board.tally.flatMap(entry => {
-    const nominee = nominees.find(candidate => candidate.id === entry.nominee);
-    if (!nominee) return [];
-    const place =
-      1 +
-      board.tally.filter(other => other.total_points > entry.total_points)
-        .length;
-    return [{ nominee, totalPoints: entry.total_points, place }];
-  });
 
 interface PodiumStepProps {
   rankedNominee: RankedNominee;
@@ -128,7 +115,7 @@ const RevealPodium = ({
   canSkipAnimation,
 }: RevealPodiumProps) => {
   const [isAnimationSkipped, setIsAnimationSkipped] = useState(false);
-  const ranking = rankNominees(board, nominees);
+  const ranking = rankNominees(board.tally, nominees);
   const hasVotes = (ranking[0]?.totalPoints ?? 0) > 0;
   const podium = ranking.slice(0, PODIUM_SIZE);
   const runnersUp = ranking.slice(PODIUM_SIZE);
