@@ -154,7 +154,9 @@ const HomePage = () => {
           <GlitchHeadline holographic className="text-4xl md:text-6xl">
             Sintoniza.
           </GlitchHeadline>
-          <PlayButton to="/voting">{playButtonLabel}</PlayButton>
+          <PlayButton to={isGalaFinished ? '/results' : '/voting'}>
+            {playButtonLabel}
+          </PlayButton>
           <p className="font-mono-retro text-xs text-white/40">
             {SITE.fullName} © {SITE.edition} — transmisión no oficial entre
             amigos.

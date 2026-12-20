@@ -3,6 +3,7 @@ import { type Nominee, type TallyEntry } from '@/modules/voting/api/VotingApi';
 export interface RankedNominee {
   nominee: Nominee;
   totalPoints: number;
+  totalVotes: number;
   place: number;
 }
 
@@ -19,6 +20,7 @@ export const rankNominees = (
       {
         nominee,
         totalPoints: entry.total_points,
+        totalVotes: entry.total_votes,
         place,
       },
     ];

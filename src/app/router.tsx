@@ -3,6 +3,8 @@ import { createBrowserRouter } from 'react-router-dom';
 import AccessPage from '@/modules/auth/pages/AccessPage';
 import BackofficePage from '@/modules/backoffice/pages/BackofficePage';
 import HomePage from '@/modules/landing/pages/HomePage';
+import CategoryResultsPage from '@/modules/results/pages/CategoryResultsPage';
+import ResultsPage from '@/modules/results/pages/ResultsPage';
 import VotingPage from '@/modules/voting/pages/VotingPage';
 import Layout from '@/ui/Layout';
 import PagePlaceholder from '@/ui/PagePlaceholder';
@@ -18,6 +20,8 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/voting', element: <VotingPage /> },
+      { path: '/results', element: <ResultsPage /> },
+      { path: '/results/:categorySlug', element: <CategoryResultsPage /> },
       { path: '/access', element: <AccessPage /> },
       { path: '/backoffice', element: <BackofficePage /> },
       {
