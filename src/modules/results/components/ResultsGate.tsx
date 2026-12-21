@@ -1,13 +1,13 @@
 import { type ReactNode } from 'react';
 
-import { type CategoryResults } from '@/modules/results/api/ResultsApi';
+import { type GalaResults } from '@/modules/results/api/ResultsApi';
 import { useResults } from '@/modules/results/hooks/useResults';
 import SignalLoader from '@/modules/voting/components/SignalLoader';
 import StandbyScreen from '@/modules/voting/components/StandbyScreen';
 import { useLiveVoting } from '@/modules/voting/hooks/useLiveVoting';
 
 interface ResultsGateProps {
-  children: (results: CategoryResults[]) => ReactNode;
+  children: (results: GalaResults) => ReactNode;
 }
 
 const ResultsGate = ({ children }: ResultsGateProps) => {

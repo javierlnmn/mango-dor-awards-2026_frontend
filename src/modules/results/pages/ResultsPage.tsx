@@ -72,13 +72,13 @@ const ResultsPage = () => {
               >
                 {activeTab === 'categories' ? (
                   <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                    {results.map(category => (
+                    {results.categories.map(category => (
                       <CategoryResultsCard key={category.id} category={category} />
                     ))}
                   </div>
                 ) : (
                   <NomineeDirectory
-                    categories={results}
+                    results={results}
                     focusedNomineeId={focusedNomineeId}
                   />
                 )}

@@ -5,10 +5,10 @@ import { Link } from 'react-router-dom';
 
 import { cn } from '@/lib/cn';
 import NomineeAvatar from '@/modules/voting/components/NomineeAvatar';
-import { type RankedNominee } from '@/modules/voting/lib/rankNominees';
+import { type RankingEntry } from '@/modules/results/api/ResultsApi';
 
 interface RankingListProps {
-  ranking: RankedNominee[];
+  ranking: RankingEntry[];
 }
 
 const PODIUM_PLACE_STYLES: Record<number, { rowClassName: string; iconClassName: string }> = {
@@ -32,16 +32,16 @@ const formatVotes = (totalVotes: number) =>
 
 const RankingList = ({ ranking }: RankingListProps) => (
   <ol className="space-y-3">
-    {ranking.map((rankedNominee, rankIndex) => {
+    {ranking.map((rankingEntry, rankIndex) => {
       const podiumPlaceStyle =
-        rankedNominee.totalPoints > 0
-          ? PODIUM_PLACE_STYLES[rankedNominee.place]
+        rankingEntry.total_points > 0
+          ? PODIUM_PLACE_STYLES[rankingEntry.place]
           : undefined;
-      const PlaceIcon = rankedNominee.place === 1 ? FaTrophy : FaMedal;
+      const PlaceIcon = rankingEntry.place === 1 ? FaTrophy : FaMedal;
 
       return (
         <motion.li
-          key={rankedNominee.nominee.id}
+          key={rankingEntry.nominee.id}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: rankIndex * 0.06, ease: 'easeOut' }}
@@ -59,36 +59,36 @@ const RankingList = ({ ranking }: RankingListProps) => (
               />
             ) : (
               <span className="font-mono-retro text-[11px] text-white/35">
-                {String(rankedNominee.place).padStart(2, '0')}
+                {String(rankingEntry.place).padStart(2, '0')}
               </span>
             )}
           </span>
           <NomineeAvatar
-            nominee={rankedNominee.nominee}
+            nominee={rankingEntry.nominee}
             className={podiumPlaceStyle ? 'h-16 w-16 md:h-20 md:w-20' : 'h-12 w-12'}
           />
           <Link
-            to={`/results?tab=nominees&nominee=${rankedNominee.nominee.id}`}
-            aria-label={`Ver detalles de ${rankedNominee.nominee.name}`}
+            to={`/results?tab=nominees&nominee=${rankingEntry.nominee.id}`}
+            aria-label={`Ver detalles de ${rankingEntry.nominee.name}`}
             className="group flex min-w-0 flex-1 items-center gap-2"
           >
           <div className="min-w-0 flex-1">
             {podiumPlaceStyle && (
               <p className="font-mono-retro text-[10px] uppercase tracking-[0.25em] text-white/50">
-                {rankedNominee.place}º puesto
+                {rankingEntry.place}º puesto
               </p>
             )}
             <p
               className={cn(
                 'font-display truncate uppercase leading-tight',
-                rankedNominee.place === 1 && podiumPlaceStyle
+                rankingEntry.place === 1 && podiumPlaceStyle
                   ? 'holo-text text-2xl md:text-4xl'
                   : podiumPlaceStyle
                     ? 'text-xl text-white md:text-2xl'
                     : 'text-lg text-white/80'
               )}
             >
-              {rankedNominee.nominee.name}
+              {rankingEntry.nominee.name}
             </p>
           </div>
           <FiChevronRight className="shrink-0 text-white/30 transition duration-200 group-hover:translate-x-1 group-hover:text-cyan-200" />
@@ -100,13 +100,13 @@ const RankingList = ({ ranking }: RankingListProps) => (
                 podiumPlaceStyle ? 'text-3xl md:text-4xl' : 'text-xl'
               )}
             >
-              {rankedNominee.totalPoints}
+              {rankingEntry.total_points}
               <span className="font-mono-retro ml-1 text-[10px] font-normal uppercase text-white/40">
                 pts
               </span>
             </span>
             <span className="font-mono-retro mt-1 text-[10px] uppercase tracking-[0.15em] text-white/40">
-              {formatVotes(rankedNominee.totalVotes)}
+              {formatVotes(rankingEntry.total_votes)}
             </span>
           </div>
         </motion.li>

@@ -4,15 +4,14 @@ import { Link } from 'react-router-dom';
 
 import { type CategoryResults } from '@/modules/results/api/ResultsApi';
 import CrtScreen from '@/modules/voting/components/CrtScreen';
-import { rankNominees } from '@/modules/voting/lib/rankNominees';
 
 interface CategoryResultsCardProps {
   category: CategoryResults;
 }
 
 const CategoryResultsCard = ({ category }: CategoryResultsCardProps) => {
-  const winners = rankNominees(category.tally, category.nominees).filter(
-    rankedNominee => rankedNominee.place === 1 && rankedNominee.totalPoints > 0
+  const winners = category.ranking.filter(
+    rankingEntry => rankingEntry.place === 1 && rankingEntry.total_points > 0
   );
 
   return (
@@ -32,7 +31,7 @@ const CategoryResultsCard = ({ category }: CategoryResultsCardProps) => {
       )}
 
       <p className="font-mono-retro mt-4 text-[10px] uppercase tracking-[0.3em] text-cyan-300/70">
-        {category.code} · {category.nominees.length} nominados
+        {category.code} · {category.ranking.length} nominados
       </p>
       <h3 className="font-display mt-1 text-2xl uppercase leading-tight text-white">
         {category.name}

@@ -3,79 +3,44 @@ import { FaTrophy } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 import { cn } from '@/lib/cn';
-import { type CategoryResults } from '@/modules/results/api/ResultsApi';
+import {
+  type GalaResults,
+  type NomineeResults,
+} from '@/modules/results/api/ResultsApi';
 import { NOMINEE_GROUPS } from '@/modules/results/config/nomineeGroups';
-import { type Nominee } from '@/modules/voting/api/VotingApi';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
-import { rankNominees } from '@/modules/voting/lib/rankNominees';
 
 interface NomineeDirectoryProps {
-  categories: CategoryResults[];
+  results: GalaResults;
   focusedNomineeId: number | null;
 }
 
-interface PodiumFinish {
-  category: CategoryResults;
-  place: number;
-}
-
-const PODIUM_SIZE = 3;
-
-interface DirectoryEntry {
-  nominee: Nominee;
-  categoryIds: number[];
-  podiumFinishes: PodiumFinish[];
-}
-
-const buildDirectory = (categories: CategoryResults[]) => {
-  const entriesByNomineeId = new Map<number, DirectoryEntry>();
-  for (const category of categories) {
-    for (const rankedNominee of rankNominees(category.tally, category.nominees)) {
-      const entry = entriesByNomineeId.get(rankedNominee.nominee.id) ?? {
-        nominee: rankedNominee.nominee,
-        categoryIds: [],
-        podiumFinishes: [],
-      };
-      entry.categoryIds.push(category.id);
-      const isOnPodium =
-        rankedNominee.place <= PODIUM_SIZE && rankedNominee.totalPoints > 0;
-      if (isOnPodium) {
-        entry.podiumFinishes.push({ category, place: rankedNominee.place });
-      }
-      entriesByNomineeId.set(rankedNominee.nominee.id, entry);
-    }
-  }
-  return [...entriesByNomineeId.values()].sort((first, second) =>
-    first.nominee.name.localeCompare(second.nominee.name, 'es')
-  );
-};
-
 const getNomineeAnchorId = (nomineeId: number) => `nominee-${nomineeId}`;
 
-interface DirectoryEntryCardProps {
-  entry: DirectoryEntry;
+interface DirectoryNomineeCardProps {
+  nominee: NomineeResults;
   isFocused: boolean;
   isScrollTarget: boolean;
 }
 
-const DirectoryEntryCard = ({
-  entry,
+const DirectoryNomineeCard = ({
+  nominee,
   isFocused,
   isScrollTarget,
-}: DirectoryEntryCardProps) => (
+}: DirectoryNomineeCardProps) => (
   <div
-    id={isScrollTarget ? getNomineeAnchorId(entry.nominee.id) : undefined}
+    id={isScrollTarget ? getNomineeAnchorId(nominee.id) : undefined}
     className="scroll-mt-24"
   >
     <NomineeCard
-      nominee={entry.nominee}
+      nominee={nominee}
       isHighlighted={isFocused}
       isInitiallyShowingDetails={isFocused}
     >
-      {entry.podiumFinishes.length > 0 && (
+      {nominee.podium_finishes.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2">
-          {entry.podiumFinishes.map(({ category, place }) => (
-            <li key={category.id}>
+          {nominee.podium_finishes.map(({ category, place, via }) => (
+            <li key={`${category.id}-${via?.id ?? 'own'}`}>
               <Link
                 to={`/results/${category.slug}`}
                 className={cn(
@@ -88,6 +53,7 @@ const DirectoryEntryCard = ({
                 {place === 1 && <FaTrophy />}
                 {category.name}
                 <span className="text-white/40">{place}º</span>
+                {via && <span className="text-white/40">· vía {via.name}</span>}
               </Link>
             </li>
           ))}
@@ -100,10 +66,12 @@ const DirectoryEntryCard = ({
 const ENTRY_GRID_CLASS_NAME = 'grid items-start gap-4 xl:grid-cols-2';
 
 const NomineeDirectory = ({
-  categories,
+  results,
   focusedNomineeId,
 }: NomineeDirectoryProps) => {
-  const directory = buildDirectory(categories);
+  const nominees = [...results.nominees].sort((first, second) =>
+    first.name.localeCompare(second.name, 'es')
+  );
 
   useEffect(() => {
     if (focusedNomineeId === null) return;
@@ -112,11 +80,14 @@ const NomineeDirectory = ({
       ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [focusedNomineeId]);
 
-  const renderEntryCard = (entry: DirectoryEntry, isScrollTarget: boolean) => (
-    <DirectoryEntryCard
-      key={entry.nominee.id}
-      entry={entry}
-      isFocused={entry.nominee.id === focusedNomineeId}
+  const renderNomineeCard = (
+    nominee: NomineeResults,
+    isScrollTarget: boolean
+  ) => (
+    <DirectoryNomineeCard
+      key={nominee.id}
+      nominee={nominee}
+      isFocused={nominee.id === focusedNomineeId}
       isScrollTarget={isScrollTarget}
     />
   );
@@ -124,27 +95,29 @@ const NomineeDirectory = ({
   return (
     <div className="space-y-14">
       {NOMINEE_GROUPS.map(group => {
-        const groupEntries = directory.filter(
-          entry => entry.nominee.type === group.type
+        const groupNominees = nominees.filter(
+          nominee => nominee.type === group.type
         );
-        if (groupEntries.length === 0) return null;
+        if (groupNominees.length === 0) return null;
 
         return (
           <section key={group.type}>
             <h2 className="font-display flex items-baseline gap-3 text-3xl uppercase text-white">
               {group.title}
               <span className="font-mono-retro text-xs text-cyan-300/60">
-                {String(groupEntries.length).padStart(2, '0')}
+                {String(groupNominees.length).padStart(2, '0')}
               </span>
             </h2>
 
             {group.isGroupedByCategory ? (
               <div className="mt-5 space-y-8">
-                {categories.map(category => {
-                  const categoryEntries = groupEntries.filter(entry =>
-                    entry.categoryIds.includes(category.id)
+                {results.categories.map(category => {
+                  const categoryNominees = groupNominees.filter(nominee =>
+                    nominee.categories.some(
+                      nomineeCategory => nomineeCategory.id === category.id
+                    )
                   );
-                  if (categoryEntries.length === 0) return null;
+                  if (categoryNominees.length === 0) return null;
 
                   return (
                     <div key={category.id}>
@@ -155,10 +128,10 @@ const NomineeDirectory = ({
                         {category.name}
                       </Link>
                       <div className={cn('mt-3', ENTRY_GRID_CLASS_NAME)}>
-                        {categoryEntries.map(entry =>
-                          renderEntryCard(
-                            entry,
-                            entry.categoryIds[0] === category.id
+                        {categoryNominees.map(nominee =>
+                          renderNomineeCard(
+                            nominee,
+                            nominee.categories[0].id === category.id
                           )
                         )}
                       </div>
@@ -168,7 +141,7 @@ const NomineeDirectory = ({
               </div>
             ) : (
               <div className={cn('mt-5', ENTRY_GRID_CLASS_NAME)}>
-                {groupEntries.map(entry => renderEntryCard(entry, true))}
+                {groupNominees.map(nominee => renderNomineeCard(nominee, true))}
               </div>
             )}
           </section>

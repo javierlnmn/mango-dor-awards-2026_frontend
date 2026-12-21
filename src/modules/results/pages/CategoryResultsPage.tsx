@@ -5,7 +5,6 @@ import RankingList from '@/modules/results/components/RankingList';
 import ResultsGate from '@/modules/results/components/ResultsGate';
 import CategoryMonitor from '@/modules/voting/components/CategoryMonitor';
 import StandbyScreen from '@/modules/voting/components/StandbyScreen';
-import { rankNominees } from '@/modules/voting/lib/rankNominees';
 
 const CATEGORY_LINK_CLASS_NAME =
   'font-mono-retro flex min-h-11 min-w-0 items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-cyan-100';
@@ -17,7 +16,7 @@ const CategoryResultsPage = () => {
     <div className="mx-auto max-w-4xl px-4 pb-16 md:px-12">
       <ResultsGate>
         {results => {
-          const categoryIndex = results.findIndex(
+          const categoryIndex = results.categories.findIndex(
             category => category.slug === categorySlug
           );
           if (categoryIndex === -1) {
@@ -29,9 +28,9 @@ const CategoryResultsPage = () => {
               />
             );
           }
-          const category = results[categoryIndex];
-          const previousCategory = results[categoryIndex - 1];
-          const nextCategory = results[categoryIndex + 1];
+          const category = results.categories[categoryIndex];
+          const previousCategory = results.categories[categoryIndex - 1];
+          const nextCategory = results.categories[categoryIndex + 1];
 
           return (
             <div key={category.id} className="pt-20 md:pt-12">
@@ -63,7 +62,7 @@ const CategoryResultsPage = () => {
 
               <div className="mt-10">
                 <RankingList
-                  ranking={rankNominees(category.tally, category.nominees)}
+                  ranking={category.ranking}
                 />
               </div>
 
