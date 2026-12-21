@@ -53,7 +53,6 @@ const DirectoryNomineeCard = ({
                 {place === 1 && <FaTrophy />}
                 {category.name}
                 <span className="text-white/40">{place}º</span>
-                {via && <span className="text-white/40">· vía {via.name}</span>}
               </Link>
             </li>
           ))}
