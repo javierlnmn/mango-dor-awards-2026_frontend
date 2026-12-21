@@ -60,7 +60,7 @@ const NomineeCard = ({
     nominee.type === 'person' ? (nominee.details as PersonDetails | null) : null;
   const momentDetails =
     nominee.type === 'moment' ? (nominee.details as MomentDetails | null) : null;
-  const taggedPeople =
+  const linkedPeople =
     nominee.type === 'person'
       ? []
       : ((nominee.details as MomentDetails | ImageDetails | null)?.people ?? []);
@@ -113,9 +113,9 @@ const NomineeCard = ({
                   {nominee.description}
                 </p>
               )}
-              {taggedPeople.length > 0 && (
+              {linkedPeople.length > 0 && (
                 <p className="text-xs text-white/40">
-                  Con {taggedPeople.map(person => person.name).join(', ')}
+                  Con {linkedPeople.map(person => person.name).join(', ')}
                 </p>
               )}
               {personDetails && <PersonFacts details={personDetails} />}
