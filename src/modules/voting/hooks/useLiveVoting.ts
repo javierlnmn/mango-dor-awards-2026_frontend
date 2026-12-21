@@ -7,5 +7,6 @@ export const useLiveVoting = () =>
   useQuery({
     queryKey: ['voting', 'live'],
     queryFn: () => votingApi.fetchLiveVoting(),
-    refetchInterval: LIVE_POLLING_INTERVAL_MS,
+    refetchInterval: query =>
+      query.state.data?.is_gala_finished ? false : LIVE_POLLING_INTERVAL_MS,
   });
