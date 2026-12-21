@@ -2,12 +2,14 @@ import { type FormEvent, useState } from 'react';
 
 import { ApiError } from '@/lib/api/ApiClient';
 import {
+  type ImageDetailsDraft,
   type MomentDetailsDraft,
   type NomineeDraft,
 } from '@/modules/backoffice/api/BackofficeApi';
 import NomineeChecklist from '@/modules/backoffice/components/NomineeChecklist';
 import { NOMINEE_TYPE_OPTIONS } from '@/modules/backoffice/config/nomineeTypeLabels';
 import {
+  type ImageDetails,
   type MomentDetails,
   type Nominee,
   type NomineeType,
@@ -52,6 +54,10 @@ const EMPTY_MOMENT_DETAILS: MomentDetailsDraft = {
   people: [],
 };
 
+const EMPTY_IMAGE_DETAILS: ImageDetailsDraft = {
+  people: [],
+};
+
 type PersonTextField = Exclude<keyof PersonDetails, 'age'>;
 
 const PERSON_TEXT_FIELDS: { key: PersonTextField; label: string }[] = [
@@ -74,31 +80,33 @@ const FIELDS_WITH_INLINE_ERRORS = [
 ];
 
 const buildEmptyDetails = (nomineeType: NomineeType) => {
-  if (nomineeType === 'person') return EMPTY_PERSON_DETAILS;
   if (nomineeType === 'moment') return EMPTY_MOMENT_DETAILS;
-  return null;
+  if (nomineeType === 'image') return EMPTY_IMAGE_DETAILS;
+  return EMPTY_PERSON_DETAILS;
 };
 
 const hasEmptyDetails = (draft: NomineeDraft) =>
   JSON.stringify(draft.details) ===
   JSON.stringify(buildEmptyDetails(draft.type));
 
-const buildNomineeDraft = (nominee: Nominee): NomineeDraft => {
-  const momentDetails =
-    nominee.type === 'moment' ? (nominee.details as MomentDetails | null) : null;
+const buildDraftDetails = (nominee: Nominee): NomineeDraft['details'] => {
+  if (!nominee.details) return buildEmptyDetails(nominee.type);
+  if (nominee.type === 'person') return nominee.details as PersonDetails;
+  const { people, ...otherDetails } = nominee.details as
+    | MomentDetails
+    | ImageDetails;
   return {
-    type: nominee.type,
-    name: nominee.name,
-    description: nominee.description ?? '',
-    details: momentDetails
-      ? {
-          happened_on: momentDetails.happened_on,
-          people: momentDetails.people.map(person => person.id),
-        }
-      : (nominee.details as PersonDetails | null) ??
-        buildEmptyDetails(nominee.type),
-  };
+    ...otherDetails,
+    people: people.map(person => person.id),
+  } as MomentDetailsDraft | ImageDetailsDraft;
 };
+
+const buildNomineeDraft = (nominee: Nominee): NomineeDraft => ({
+  type: nominee.type,
+  name: nominee.name,
+  description: nominee.description ?? '',
+  details: buildDraftDetails(nominee),
+});
 
 const NomineeEditor = ({
   nominee,
@@ -124,12 +132,19 @@ const NomineeEditor = ({
     draft.type === 'person' ? (draft.details as PersonDetails) : null;
   const momentDetails =
     draft.type === 'moment' ? (draft.details as MomentDetailsDraft) : null;
+  const taggedPeopleDetails =
+    draft.type === 'person'
+      ? null
+      : (draft.details as MomentDetailsDraft | ImageDetailsDraft);
 
   const updateDraft = (changes: Partial<NomineeDraft>) =>
     setDraft(previousDraft => ({ ...previousDraft, ...changes }));
 
   const updateDetails = (
-    changes: Partial<PersonDetails> | Partial<MomentDetailsDraft>
+    changes:
+      | Partial<PersonDetails>
+      | Partial<MomentDetailsDraft>
+      | Partial<ImageDetailsDraft>
   ) =>
     setDraft(previousDraft => ({
       ...previousDraft,
@@ -206,27 +221,28 @@ const NomineeEditor = ({
       )}
 
       {momentDetails && (
-        <>
-          <TextField
-            label="Fecha"
-            type="date"
-            value={momentDetails.happened_on ?? ''}
-            error={fieldErrors['details.happened_on']}
-            onChange={happenedOn =>
-              updateDetails({ happened_on: happenedOn || null })
-            }
+        <TextField
+          label="Fecha"
+          type="date"
+          value={momentDetails.happened_on ?? ''}
+          error={fieldErrors['details.happened_on']}
+          onChange={happenedOn =>
+            updateDetails({ happened_on: happenedOn || null })
+          }
+        />
+      )}
+
+      {taggedPeopleDetails && (
+        <div className="space-y-2">
+          <p className="font-mono-retro text-[10px] uppercase tracking-[0.2em] text-cyan-300/70">
+            Personas implicadas
+          </p>
+          <NomineeChecklist
+            nominees={personNominees}
+            selectedIds={taggedPeopleDetails.people}
+            onChange={selectedIds => updateDetails({ people: selectedIds })}
           />
-          <div className="space-y-2">
-            <p className="font-mono-retro text-[10px] uppercase tracking-[0.2em] text-cyan-300/70">
-              Personas implicadas
-            </p>
-            <NomineeChecklist
-              nominees={personNominees}
-              selectedIds={momentDetails.people}
-              onChange={selectedIds => updateDetails({ people: selectedIds })}
-            />
-          </div>
-        </>
+        </div>
       )}
 
       <FormField label="Imagen principal">

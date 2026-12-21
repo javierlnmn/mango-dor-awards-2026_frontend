@@ -4,6 +4,7 @@ import { FiChevronDown } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
 import {
+  type ImageDetails,
   type MomentDetails,
   type Nominee,
   type PersonDetails,
@@ -59,6 +60,10 @@ const NomineeCard = ({
     nominee.type === 'person' ? (nominee.details as PersonDetails | null) : null;
   const momentDetails =
     nominee.type === 'moment' ? (nominee.details as MomentDetails | null) : null;
+  const taggedPeople =
+    nominee.type === 'person'
+      ? []
+      : ((nominee.details as MomentDetails | ImageDetails | null)?.people ?? []);
 
   return (
     <article
@@ -108,9 +113,9 @@ const NomineeCard = ({
                   {nominee.description}
                 </p>
               )}
-              {momentDetails && momentDetails.people.length > 0 && (
+              {taggedPeople.length > 0 && (
                 <p className="text-xs text-white/40">
-                  Con {momentDetails.people.map(person => person.name).join(', ')}
+                  Con {taggedPeople.map(person => person.name).join(', ')}
                 </p>
               )}
               {personDetails && <PersonFacts details={personDetails} />}

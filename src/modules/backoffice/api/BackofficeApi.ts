@@ -19,11 +19,15 @@ export interface MomentDetailsDraft {
   people: number[];
 }
 
+export interface ImageDetailsDraft {
+  people: number[];
+}
+
 export interface NomineeDraft {
   type: NomineeType;
   name: string;
   description: string;
-  details: PersonDetails | MomentDetailsDraft | null;
+  details: PersonDetails | MomentDetailsDraft | ImageDetailsDraft | null;
 }
 
 export interface WhitelistedEmail {

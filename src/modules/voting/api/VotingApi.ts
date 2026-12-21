@@ -28,6 +28,10 @@ export interface MomentDetails {
   people: { id: number; name: string }[];
 }
 
+export interface ImageDetails {
+  people: { id: number; name: string }[];
+}
+
 export interface Nominee {
   id: number;
   type: NomineeType;
@@ -35,7 +39,7 @@ export interface Nominee {
   description: string | null;
   image: string | null;
   thumbnail: string | null;
-  details: PersonDetails | MomentDetails | null;
+  details: PersonDetails | MomentDetails | ImageDetails | null;
 }
 
 export interface VotingCategory {
