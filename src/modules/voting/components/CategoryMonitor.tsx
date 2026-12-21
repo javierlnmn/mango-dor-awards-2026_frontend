@@ -5,7 +5,7 @@ import CrtScreen from '@/modules/voting/components/CrtScreen';
 import ImageDialog from '@/ui/ImageDialog';
 
 interface CategoryMonitorProps {
-  category: VotingCategory;
+  category: Pick<VotingCategory, 'code' | 'name' | 'image'>;
   thumbnailUrl: string;
 }
 

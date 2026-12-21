@@ -5,7 +5,7 @@ import { type Nominee } from '@/modules/voting/api/VotingApi';
 import ImageDialog from '@/ui/ImageDialog';
 
 interface NomineeAvatarProps {
-  nominee: Nominee;
+  nominee: Pick<Nominee, 'name' | 'image' | 'thumbnail'>;
   className?: string;
 }
 
