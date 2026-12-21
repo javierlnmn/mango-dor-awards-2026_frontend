@@ -9,6 +9,7 @@ import {
 } from '@/modules/results/api/ResultsApi';
 import { NOMINEE_GROUPS } from '@/modules/results/config/nomineeGroups';
 import NomineeCard from '@/modules/voting/components/NomineeCard';
+import MasonryColumns from '@/ui/MasonryColumns';
 
 interface NomineeDirectoryProps {
   results: GalaResults;
@@ -67,8 +68,6 @@ const DirectoryNomineeCard = ({
   </div>
   );
 };
-
-const ENTRY_GRID_CLASS_NAME = 'grid items-start gap-4 xl:grid-cols-2';
 
 const NomineeDirectory = ({
   results,
@@ -132,22 +131,26 @@ const NomineeDirectory = ({
                       >
                         {category.name}
                       </Link>
-                      <div className={cn('mt-3', ENTRY_GRID_CLASS_NAME)}>
-                        {categoryNominees.map(nominee =>
+                      <MasonryColumns
+                        className="mt-3"
+                        items={categoryNominees.map(nominee =>
                           renderNomineeCard(
                             nominee,
                             nominee.categories[0].id === category.id
                           )
                         )}
-                      </div>
+                      />
                     </div>
                   );
                 })}
               </div>
             ) : (
-              <div className={cn('mt-5', ENTRY_GRID_CLASS_NAME)}>
-                {groupNominees.map(nominee => renderNomineeCard(nominee, true))}
-              </div>
+              <MasonryColumns
+                className="mt-5"
+                items={groupNominees.map(nominee =>
+                  renderNomineeCard(nominee, true)
+                )}
+              />
             )}
           </section>
         );
