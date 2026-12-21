@@ -27,7 +27,12 @@ const DirectoryNomineeCard = ({
   nominee,
   isFocused,
   isScrollTarget,
-}: DirectoryNomineeCardProps) => (
+}: DirectoryNomineeCardProps) => {
+  const shownPodiumFinishes = nominee.podium_finishes.filter(
+    podiumFinish => podiumFinish.via?.type !== 'moment'
+  );
+
+  return (
   <div
     id={isScrollTarget ? getNomineeAnchorId(nominee.id) : undefined}
     className="scroll-mt-24"
@@ -37,9 +42,9 @@ const DirectoryNomineeCard = ({
       isHighlighted={isFocused}
       isInitiallyShowingDetails={isFocused}
     >
-      {nominee.podium_finishes.length > 0 && (
+      {shownPodiumFinishes.length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-2">
-          {nominee.podium_finishes.map(({ category, place, via }) => (
+          {shownPodiumFinishes.map(({ category, place, via }) => (
             <li key={`${category.id}-${via?.id ?? 'own'}`}>
               <Link
                 to={`/results/${category.slug}`}
@@ -60,7 +65,8 @@ const DirectoryNomineeCard = ({
       )}
     </NomineeCard>
   </div>
-);
+  );
+};
 
 const ENTRY_GRID_CLASS_NAME = 'grid items-start gap-4 xl:grid-cols-2';
 
