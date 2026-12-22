@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 import { FiArrowDown, FiArrowUp } from 'react-icons/fi';
 
 import { cn } from '@/lib/cn';
+import { useViewportFillHeight } from '@/lib/useViewportFillHeight';
 import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 import { type VotingCategory } from '@/modules/voting/api/VotingApi';
 import { VOTING_STATUS_DISPLAY } from '@/modules/voting/config/votingStatusDisplay';
@@ -52,6 +53,7 @@ const GalaRundown = ({
   onSelect,
   onReorder,
 }: GalaRundownProps) => {
+  const listBox = useViewportFillHeight<HTMLDivElement>();
   const visibleCategories = categories.filter(isCategoryVisible);
   const isFiltering = visibleCategories.length < categories.length;
 
@@ -78,6 +80,11 @@ const GalaRundown = ({
         onCreate={() => onSelect(null)}
       />
       {filters}
+      <div
+        ref={listBox.elementRef}
+        style={{ maxHeight: listBox.maxHeight }}
+        className="rounded-xl bg-black/25 p-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/5 lg:overflow-y-auto"
+      >
       {isLoading && (
         <SkeletonList rowCount={6} row={RUNDOWN_ITEM_SKELETON} className="space-y-1" />
       )}
@@ -139,6 +146,7 @@ const GalaRundown = ({
           )
         )}
       </ol>
+      </div>
     </section>
   );
 };

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
+import { useViewportFillHeight } from '@/lib/useViewportFillHeight';
 import ManagementPanelHeader from '@/modules/backoffice/components/ManagementPanelHeader';
 import { SkeletonList, SkeletonText } from '@/ui/Skeleton';
 
@@ -40,7 +41,10 @@ const ManagedItemList = ({
   selectedId,
   createLabel,
   onSelect,
-}: ManagedItemListProps) => (
+}: ManagedItemListProps) => {
+  const listBox = useViewportFillHeight<HTMLDivElement>();
+
+  return (
   <section className="space-y-3">
     <ManagementPanelHeader
       title={title}
@@ -48,6 +52,11 @@ const ManagedItemList = ({
       onCreate={() => onSelect(null)}
     />
     {filters}
+    <div
+      ref={listBox.elementRef}
+      style={{ maxHeight: listBox.maxHeight }}
+      className="rounded-xl bg-black/25 p-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.55)] ring-1 ring-inset ring-white/5 lg:overflow-y-auto"
+    >
     {isLoading && (
       <SkeletonList rowCount={6} row={MANAGED_ITEM_SKELETON} className="space-y-1" />
     )}
@@ -77,7 +86,9 @@ const ManagedItemList = ({
         </li>
       ))}
     </ul>
+    </div>
   </section>
-);
+  );
+};
 
 export default ManagedItemList;
